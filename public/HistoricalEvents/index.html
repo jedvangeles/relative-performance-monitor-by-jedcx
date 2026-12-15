@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Historical Event Table</title>
+    <meta name="description" content="Historical Event Table · Local market research by jedcx" />
+    <meta name="theme-color" content="#101514" />
+
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261003-consolidated1" />
+    <link rel="stylesheet" href="/assets/local.css" />
+    <script defer src="/assets/local.js"></script>
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main id="historicalEventsApp" class="app-shell history-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow">Event-driven multi-asset research</p>
+          <div class="jx-title">
+            <h1>Historical Event Table</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+          <p class="tool-description">Compares scheduled macro releases with market price structure before and after each event.</p>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+            <label class="language-control history-language-control">
+              <span data-i18n="language">Language</span>
+              <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+            <label class="history-asset-picker">
+              Study asset
+              <select id="historicalAsset" aria-label="Study asset">
+                <option value="BTC">BTC-USD · Coinbase</option>
+                <option value="XAUUSD">Gold · XAUUSD</option>
+                <option value="SPX500">S&amp;P 500 · CFD</option>
+                <option value="NASDAQ">Nasdaq 100 · CFD</option>
+                <option value="WTI">Oil · WTI CFD</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="jx-status" role="status"><span id="studyStatusPill" class="status-pill">31 releases studied · Jan 2024–Aug 2026</span></div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a href="../" data-i18n="relativePerformance" title="Relative Performance">Relative Performance</a>
+          <a href="../Exhaustion/" data-i18n="exhaustion" title="Exhaustion">Exhaustion</a>
+          <a href="../Liquidity/" data-i18n="liquidity" title="Liquidity">Liquidity</a>
+          <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a href="../Correlation/" data-i18n="correlationNav" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../PremiumIndex/" data-i18n="premiumIndex" title="Premium Index">Premium Index</a>
+          <a href="../Bot1/" data-i18n="betaBot" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a href="../MasterizingBot/" data-i18n="masterizingBot" title="Masterizing Bot">Masterizing Bot</a>
+          <a class="active" href="./" aria-current="page" data-i18n="historicalTable" title="Historical Event Table">Historical Event Table</a>
+          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="historyRefreshButton" class="jx-refresh" type="button">
+          <span class="jx-ready">Refresh history</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <section class="history-focus" aria-labelledby="focusTitle">
+        <div id="focusControls" class="focus-controls"><label class="quick-study-picker">
+            <span data-i18n="chooseEvent">Choose event study</span>
+            <select id="historicalEventType" aria-label="Choose event study">
+              <option value="cpi">CPI — Consumer Price Index</option>
+              <option value="ppi">PPI — Producer Price Index</option>
+              <option value="fomc">FOMC — Federal Reserve decision</option>
+              <option value="employment">Employment — Nonfarm payrolls</option>
+              <option value="pce">Core PCE — Personal Income and Outlays</option>
+              <option value="retail">Retail Sales — Advance report</option>
+              <option value="ism">ISM — Manufacturing and Services PMI</option>
+              <option value="gdp">GDP — Advance estimate only</option>
+            </select>
+          </label>
+          <label>Reaction window<select id="focusWindow"><option value="5m">First 5 minutes</option><option value="1h">First hour</option><option value="4h">First 4 hours</option></select></label>
+          <label>Year<select id="focusYear" aria-label="Year"></select></label>
+          <label id="focusFamilyLabel" hidden>ISM report<select id="focusFamily"><option value="Manufacturing">Manufacturing</option><option value="Services">Services</option></select></label>
+        </div>
+        <div class="focus-context"><strong id="focusTitle">Event overview</strong><div class="focus-next-release"><span>Next release · New York time</span><strong id="focusNext">Checking the next release...</strong></div></div><details class="research-disclosure" id="eventCalendar"><summary>View calendar</summary><section class="upcoming-section" aria-labelledby="upcomingTitle">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker" data-i18n="officialCalendar">Official calendar</p>
+            <h2 id="upcomingTitle" data-i18n="upcoming">Upcoming market events</h2>
+          </div>
+          <p id="nextEventCountdown" class="countdown-badge" aria-live="polite"></p>
+        </div>
+        <div id="upcomingEventsGrid" class="upcoming-events-grid"></div>
+        <p class="source-note" data-i18n="calendarNote">
+          Dates are sourced from the BLS, Federal Reserve, BEA, Census Bureau, and ISM. Consensus estimates remain blank until published by a verified supported source.
+        </p>
+      </section></details>
+        <div class="focus-overview" aria-live="polite">
+          <div class="focus-direction"><span>Historical outcome frequencies</span><h2 id="focusBias">Loading</h2><p id="focusBasis"></p></div>
+          <div class="focus-distribution"><div class="focus-bar" role="img" id="focusDistribution"><span id="focusUpBar"></span><span id="focusFlatBar"></span><span id="focusDownBar"></span></div><p id="focusSplit"></p><small id="focusThreshold"></small></div>
+          <div class="focus-median"><span>Median return</span><strong id="focusMedian">--</strong><small id="focusSample"></small></div>
+        </div>
+        <p id="focusCaution" class="focus-caution">Historical tendency is not a live forecast.</p><p class="reading-basis" id="readingBasis"></p>
+        <div class="focus-release-reading" aria-live="polite"><div><span>Release interpretation</span><strong id="focusMacroTitle">Checking recorded figures...</strong><p id="focusMacroDetail"></p></div><div class="focus-macro-controls"><label>Reference release<select id="focusMacroReference"><option value="latest">Latest in selection</option></select></label><label class="focus-macro-toggle"><input id="focusUseMacro" type="checkbox" checked>Match release figures</label></div></div>
+
+        <div class="focus-recent-heading"><h3>All releases in selection</h3><span id="focusRecentScope"></span></div>
+        <div id="focusRecent" class="focus-recent"></div><details class="research-disclosure" id="releaseChart"><summary>View reaction chart</summary><section class="cpi-outcome-chart-section panel" aria-labelledby="cpiOutcomeChartTitle">
+        <div class="section-heading-row cpi-outcome-chart-heading">
+          <div>
+            <h2 id="cpiOutcomeChartTitle">Observed release outcomes</h2>
+          </div>
+          <span id="chartSampleWarning" class="sample-warning">31 CPI releases</span>
+        </div>
+
+        <div class="cpi-chart-legend" aria-label="Chart legend">Observed returns: up / near flat / down</div>
+
+        <div id="cpiOutcomeChartWrap" class="cpi-outcome-chart-wrap">
+          <svg id="cpiOutcomeChart" role="img" aria-labelledby="cpiOutcomeChartTitle cpiOutcomeChartDescription">
+            <desc id="cpiOutcomeChartDescription">Timeline of BTC four-hour percentage returns after each CPI release, with bubbles showing actual direction and rings showing whether the current historical projection matched.</desc>
+          </svg>
+          <div id="cpiOutcomeTooltip" class="cpi-outcome-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <p class="cpi-chart-note">
+          Same observations as the release list, not model predictions. Session closures and partial windows are recorded in each release's provenance.
+        </p>
+      </section></details>
+        <div class="focus-bottom"><span id="focusDataStatus">Checking data coverage...</span><button id="statisticsToggle" type="button" aria-expanded="false" aria-controls="historyStatistics">Show statistics</button></div>
+      </section>
+      <div id="historyStatistics" hidden>
+      <div id="statisticsToolbar" class="statistics-toolbar"><h2>Selected release details</h2><span id="statisticsScope"></span></div>
+      <p id="statisticsEmpty" hidden>No recorded releases for this selection.</p>
+
+      <section class="event-browser panel" aria-label="Historical event details">
+        <div class="event-filter-grid event-date-filter">
+          <label>
+            <span data-i18n="releaseDate">Release date</span>
+            <select id="historicalEventDate"></select>
+          </label>
+        </div>
+
+        <div class="selected-event-heading">
+          <div>
+            <p class="section-kicker" data-i18n="selectedCase">Selected case</p>
+            <h2 id="historicalSelectedTitle">CPI event</h2>
+          </div>
+          <span id="historicalSelectedClassification" class="outcome-pill"></span>
+        </div>
+
+        <div class="event-summary-grid">
+          <article>
+            <span data-i18n="referencePeriod">Reference period</span>
+            <strong id="historicalReferenceMonth"></strong>
+          </article>
+          <article>
+            <span data-i18n="btcRelease">BTC at release</span>
+            <strong id="historicalReleasePrice"></strong>
+          </article>
+          <article>
+            <span data-i18n="verdict4h">4-hour verdict</span>
+            <strong id="historicalFourHourVerdict"></strong>
+          </article>
+          <article>
+            <span data-i18n="result">CPI result</span>
+            <strong id="historicalSurpriseBadge" class="outcome-pill"></strong>
+          </article>
+        </div>
+
+        <section class="macro-impact" aria-labelledby="macroImpactTitle">
+          <h3 id="macroImpactTitle">Release figures and asset response</h3>
+          <p id="macroImpactScope"></p>
+          <div class="table-scroll"><table><thead><tr><th>Measure</th><th>Previous</th><th>Forecast</th><th>Actual</th><th>What changed</th><th>Earlier matching asset outcomes</th></tr></thead><tbody id="macroImpactBody"></tbody></table></div>
+          <p id="macroImpactNote"></p>
+        </section>
+        <div class="selected-grid">
+
+          <section class="data-card" aria-labelledby="structureTitle">
+            <div class="card-heading">
+              <h3 id="structureTitle" data-i18n="priceSequence">Price-action sequence</h3>
+              <span data-i18n="mechanical">Mechanical thesis classification</span>
+            </div>
+            <div class="structure-flow">
+              <article><span data-i18n="priorContext">Prior context</span><strong id="historicalContextDirection"></strong></article>
+              <span aria-hidden="true">→</span>
+              <article><span data-i18n="intoEvent">Into CPI</span><strong id="historicalPreReleaseDirection"></strong></article>
+              <span aria-hidden="true">→</span>
+              <article><span data-i18n="first4h">First 4 hours</span><strong id="historicalPostReleaseDirection"></strong></article>
+            </div>
+            <div class="target-result">
+              <span data-i18n="targetTest">POC / prior-extreme test</span>
+              <strong id="historicalTargetResult"></strong>
+            </div>
+            <p id="historicalCaseConclusion" class="case-conclusion"></p>
+          </section>
+        </div>
+
+        <section class="data-card price-window-card" aria-labelledby="priceWindowsTitle">
+          <div class="card-heading">
+            <h3 id="priceWindowsTitle" data-i18n="reactionWindows">Coinbase BTC-USD reaction windows</h3>
+            <span data-i18n="nyBoundaries">America/New_York calendar boundaries</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th data-i18n="window">Window</th><th data-i18n="open">Open</th><th data-i18n="high">High</th><th data-i18n="low">Low</th><th data-i18n="close">Close</th><th data-i18n="returnValue">Return</th></tr></thead>
+              <tbody id="historicalPriceBody"></tbody>
+            </table>
+          </div>
+          <p id="historicalPartialDayNote" class="table-note"></p>
+        </section>
+
+        <details class="research-disclosure" id="releasePath"><summary>Price-path diagnostics</summary><section class="data-card path-diagnostics-card" aria-labelledby="pathDiagnosticsTitle">
+          <div class="card-heading">
+            <h3 id="pathDiagnosticsTitle" data-i18n="pathDiagnostics">Path diagnostics</h3>
+            <span data-i18n="pathDiagnosticsHelp">Excursion, timing, wick, volume, reversal, and retest evidence</span>
+          </div>
+          <div id="pathMetricsGrid" class="path-metrics-grid"></div>
+          <div id="eventOverlapWarning" class="overlap-warning" data-tone="clear"></div>
+        </section></details>
+
+        <details class="research-disclosure" id="releaseComponents"><summary>Release component diagnostics</summary><section class="data-card event-specific-card" aria-labelledby="eventSpecificTitle">
+          <div class="card-heading">
+            <h3 id="eventSpecificTitle" data-i18n="eventSpecific">Event-specific release anatomy</h3>
+            <span data-i18n="eventSpecificHelp">The components that matter for this report family</span>
+          </div>
+          <div id="eventSpecificGrid" class="event-specific-grid"></div>
+        </section></details>
+
+        <details class="research-disclosure" id="releaseSources"><summary>Selected release provenance</summary><section class="data-card provenance-card" aria-labelledby="provenanceTitle">
+          <div class="card-heading">
+            <h3 id="provenanceTitle" data-i18n="provenance">Data provenance and quality</h3>
+            <span id="dataQualityBadge" class="quality-badge" data-quality="calibrating">CHECKING</span>
+          </div>
+          <div id="provenanceGrid" class="provenance-grid"></div>
+          <p id="provenanceWarning" class="table-note"></p>
+        </section></details>
+      </section>
+
+      </div>
+    <details class="research-disclosure" id="advancedResearch"><summary>Advanced research</summary><p>BTC model and validation retain their original samples and timeframes, independently of the selected year. These estimates are separate from the historical frequencies above.</p><section class="live-outlook-panel panel" aria-labelledby="liveOutlookTitle">
+        <div class="section-heading-row live-outlook-heading">
+          <div>
+            <p class="section-kicker" data-i18n="automaticRead">Automatic live read</p>
+            <h2 id="liveOutlookTitle" data-i18n="nextOutlook">Next CPI outlook from current BTC structure</h2>
+            <p data-i18n="noManual">No manual inputs. Coinbase BTC-USD structure and the historical probability model refresh when the page opens and every five minutes.</p>
+          </div>
+          <div class="live-status-stack"><span id="liveQualityBadge" class="quality-badge" data-quality="no-edge">NO CLEAR EDGE</span><span id="liveDataStatus" class="sample-warning" data-tone="loading" aria-live="polite">Loading live BTC data…</span></div>
+        <strong id="quickDataStatus">REFRESHING</strong></div>
+
+        <div id="quickOutlookHero" class="quick-outlook-hero" data-tone="neutral" aria-live="polite">
+          <div class="quick-event-schedule">
+            <span id="quickEventName">NEXT CPI</span>
+            <strong id="quickNextEvent">—</strong>
+            <small id="quickEventTime">—</small>
+            <small id="quickCountdown">—</small>
+          </div>
+          <div class="quick-conclusion">
+            <span>Model interpretation</span>
+            <h2 id="quickOutlookTitle"><strong id="quickOutlookBias">CALCULATING</strong></h2>
+            <p id="quickOutlookDetail">Reading the next event, current BTC structure, and comparable historical cases.</p>
+          </div>
+          <div class="quick-probability">
+            <div class="quick-probability-stage">
+              <span data-i18n="preReleaseProbability">Pre-release probability</span>
+              <strong id="quickPreProbability">—</strong>
+              <small id="quickPreProbabilitySplit">Bullish — · Bearish —</small>
+            </div>
+            <div class="quick-probability-stage">
+              <span data-i18n="postFiveProbability">After first 5m</span>
+              <strong id="quickProbability">—</strong>
+              <small id="quickPostProbabilitySplit">Available after the first completed five-minute candle</small>
+            </div>
+          </div>
+        </div>
+
+      <details class="research-disclosure" id="modelDiagnostics"><summary>Model evidence and diagnostics</summary><section class="decision-stack" aria-labelledby="decisionStackTitle">
+          <div class="card-heading decision-stack-heading">
+            <div>
+              <h3 id="decisionStackTitle" data-i18n="decisionStack">What can the study conclude now?</h3>
+              <span id="decisionStackScope">Probabilities use comparable prior releases only.</span>
+            </div>
+            <span id="decisionStackSample" class="sample-warning">Building comparison set…</span>
+          </div>
+          <div class="decision-input-grid">
+            <article><span data-i18n="surpriseRisk">Pre-release surprise risk</span><strong id="liveSurpriseRisk">CALCULATING</strong><small id="liveSurpriseRiskDetail">Checking verified expectations and historical surprise frequencies.</small></article>
+            <article><span data-i18n="marketRegime">Current BTC regime</span><strong id="liveMarketRegime">CALCULATING</strong><small id="liveMarketRegimeDetail">Classifying trend, volatility, and range location.</small></article>
+            <article><span data-i18n="releaseAnatomy">Event-specific read</span><strong id="liveEventAnatomy">CALCULATING</strong><small id="liveEventAnatomyDetail">Loading the release-family checklist.</small></article>
+          </div>
+          <div class="outcome-probability-grid" aria-label="Separate conditional outcome probabilities">
+            <article><span data-i18n="direction5m">First 5 minutes</span><strong id="outcome5m">—</strong><small id="outcome5mDetail">—</small></article>
+            <article><span data-i18n="direction1h">First hour</span><strong id="outcome1h">—</strong><small id="outcome1hDetail">—</small></article>
+            <article><span data-i18n="direction4h">First 4 hours</span><strong id="outcome4h">—</strong><small id="outcome4hDetail">—</small></article>
+            <article><span data-i18n="reversalRisk">5m → 4h reversal</span><strong id="outcomeReversal">—</strong><small id="outcomeReversalDetail">—</small></article>
+            <article><span data-i18n="priorExtremeTest">Prior high / low test</span><strong id="outcomeExtreme">—</strong><small id="outcomeExtremeDetail">—</small></article>
+            <article><span data-i18n="largeMoveRisk">At least a 1% move</span><strong id="outcomeLargeMove">—</strong><small id="outcomeLargeMoveDetail">—</small></article>
+          </div>
+          <p id="decisionStackNote" class="decision-stack-note">These are separate conditional outcomes; they are not one combined trade probability.</p>
+        </section><div class="live-metrics-grid" aria-label="Current CPI setup metrics">
+          <article><span data-i18n="nextEvent">Next CPI</span><strong id="liveNextCpi">—</strong><small id="liveCpiCountdown">—</small></article>
+          <article><span data-i18n="btcNow">Coinbase BTC-USD now</span><strong id="liveBtcPrice">—</strong><small id="livePriceTimestamp">Waiting for market data</small></article>
+          <article><span data-i18n="structure60">60-hour structure</span><strong id="liveStructure">—</strong><small id="liveStructureReturn">—</small></article>
+          <article><span data-i18n="previousDay">Completed previous day</span><strong id="livePreviousDay">—</strong><small id="livePreviousDayDetail">—</small></article>
+          <article><span data-i18n="rangeLocation">Current range location</span><strong id="liveRangeLocation">—</strong><small id="liveRangeLocationDetail">—</small></article>
+          <article><span data-i18n="expectedVolatility">Expected CPI volatility</span><strong id="liveVolatility">—</strong><small id="liveVolatilityDetail">—</small></article>
+        </div><div class="live-evidence-grid">
+          <article>
+            <span data-i18n="evidence">Historical evidence</span>
+            <strong id="liveEvidenceCount">—</strong>
+            <p id="liveEvidenceInterval">—</p>
+          </article>
+          <article>
+            <span data-i18n="confirmation">Release confirmation</span>
+            <strong id="liveConfirmationState">WAITING</strong>
+            <p id="liveConfirmationDetail">The first five-minute candle after CPI must confirm the provisional direction.</p>
+          </article>
+          <article>
+            <span data-i18n="consensus">Next CPI consensus</span>
+            <strong id="liveConsensusState">NOT PUBLISHED</strong>
+            <p id="liveConsensusDetail">Expected headline and core readings remain blank until a verified consensus source is available.</p>
+          </article>
+        </div></details><details class="research-disclosure" id="optionsResearch"><summary>Options context</summary><section class="options-implied-card" aria-labelledby="optionsImpliedTitle">
+          <div class="card-heading">
+            <div>
+              <h3 id="optionsImpliedTitle" data-i18n="optionsImplied">BTC options-implied event movement</h3>
+              <span data-i18n="optionsHelp">Deribit volatility and nearest-expiry ATM straddle; Coinbase remains the spot reference.</span>
+            </div>
+            <span id="optionsDataStatus" class="sample-warning">Loading options context…</span>
+          </div>
+          <div class="options-metrics-grid">
+            <article class="options-primary-metric"><span data-i18n="impliedMove">4-hour implied move</span><strong id="optionsImpliedMove">—</strong><small id="optionsImpliedMoveDetail">DVOL estimate plus nearest-expiry straddle</small></article>
+            <article class="options-primary-metric"><span data-i18n="eventExpiryRange">Event-expiry range</span><strong id="optionsEventRange">—</strong><small id="optionsEventRangeDetail">Nearest ATM straddle after the release</small></article>
+            <article class="options-primary-metric"><span data-i18n="realizedVsImplied">Historical realized / implied</span><strong id="optionsRealizedComparison">—</strong><small id="optionsRealizedDetail">Median absolute four-hour move</small></article>
+            <article class="options-technical-metric"><span data-i18n="btcDvol">BTC DVOL</span><strong id="optionsDvol">—</strong><small id="optionsDvolDetail">Deribit volatility index</small></article>
+            <article class="options-technical-metric"><span data-i18n="optionSkew">5% OTM put/call skew</span><strong id="optionsSkew">—</strong><small id="optionsSkewDetail">Put IV minus call IV</small></article>
+            <article class="options-technical-metric"><span data-i18n="optionsPositioning">Option positioning</span><strong id="optionsOpenInterest">—</strong><small id="optionsOpenInterestDetail">ATM call + put open interest</small></article>
+            <article class="options-technical-metric"><span data-i18n="termStructure">Volatility term structure</span><strong id="optionsTermStructure">—</strong><small id="optionsTermStructureDetail">Front IV minus next-expiry IV</small></article>
+          </div>
+        </section></details></section><section class="model-validation-panel panel" aria-labelledby="modelValidationTitle">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker" data-i18n="studyReliability">Study reliability</p>
+            <h2 id="modelValidationTitle" data-i18n="validationTitle">How much should I trust this study?</h2>
+            <p>Frozen model validation, separate from the selected-year observations.</p>
+          </div>
+          <span id="modelValidationStatus" class="quality-badge" data-quality="calibrating">RESEARCH ONLY</span>
+        </div>
+        <div id="modelValidationSummary" class="model-validation-summary"></div>
+        <div class="validation-verdict-card">
+          <span data-i18n="bottomLine">Bottom line</span>
+          <strong id="validationVerdictTitle">WAIT FOR CONFIRMATION</strong>
+          <p id="validationVerdictDetail"></p>
+        </div>
+        <div class="technical-validation">
+          <h3 data-i18n="technicalValidation">Technical validation</h3>
+          <div id="modelValidationGrid" class="model-validation-grid"></div>
+          <div class="calibration-layout">
+            <div>
+              <h3 data-i18n="reliabilityCurve">Probability reliability</h3>
+              <p data-i18n="reliabilityHelp">Each row compares the model's average forecast with the outcome rate that actually occurred.</p>
+              <div id="calibrationRows" class="calibration-rows"></div>
+            </div>
+          </div>
+        </div>
+      </section><section class="prospective-ledger-panel panel advanced-research-section" aria-labelledby="prospectiveLedgerTitle">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker" data-i18n="prospectiveLedger">Prospective shadow ledger</p>
+            <h2 id="prospectiveLedgerTitle" data-i18n="prospectiveTitle">Predictions frozen before future event outcomes</h2>
+            <p data-i18n="prospectiveHelp">Historical rows are simulations. This separate ledger records model-versioned checkpoints for future releases and never rewrites an earlier forecast.</p>
+          </div>
+          <span id="ledgerStorageStatus" class="sample-warning">Checking durable ledger…</span>
+        </div>
+        <div class="ledger-governance-strip">
+          <article><span data-i18n="modelVersion">Model version</span><strong id="ledgerModelVersion">—</strong></article>
+          <article><span data-i18n="frozenSince">Frozen since</span><strong id="ledgerFrozenAt">—</strong></article>
+          <article><span data-i18n="overlapPolicy">Overlap policy</span><strong id="ledgerOverlapPolicy">—</strong></article>
+        </div>
+        <div id="prospectiveLedgerRows" class="prospective-ledger-rows"></div>
+        <p class="table-note" data-i18n="ledgerNote">A checkpoint is captured automatically when this page is open during its eligible time window. Durable cloud storage is used when the deployment binding is available.</p>
+      </section><section class="prediction-ledger panel advanced-research-section" aria-labelledby="predictionLedgerTitle">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker" data-i18n="auditableForecast">Auditable forecast history</p>
+            <h2 id="predictionLedgerTitle" data-i18n="checkpointTitle">What the model knew at each checkpoint</h2>
+            <p data-i18n="checkpointHelp">T-24h, T-1h, release, and T+5m use only information available then. T+4h is the observed result.</p>
+          </div>
+          <span id="selectedQualityPill" class="quality-badge" data-quality="no-edge">NO CLEAR EDGE</span>
+        </div>
+        <div class="model-profile-strip">
+          <article><span data-i18n="activeModel">Event-specific model</span><strong id="selectedModelName">—</strong></article>
+          <article><span data-i18n="primaryTrigger">Primary trigger</span><strong id="selectedModelTrigger">—</strong></article>
+          <article><span data-i18n="trainedOnlyPast">Walk-forward training</span><strong id="selectedTrainingCount">—</strong></article>
+        </div>
+        <div id="predictionStageGrid" class="prediction-stage-grid" aria-live="polite"></div>
+        <p id="predictionAuditNote" class="table-note" data-i18n="auditNote">Historical probabilities are rebuilt from earlier releases only; later outcomes never enter an earlier checkpoint.</p>
+      </section><section class="similar-cases-panel panel advanced-research-section" aria-labelledby="similarCasesTitle">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker" data-i18n="similarCases">Historical analogues</p>
+            <h2 id="similarCasesTitle" data-i18n="similarTitle">Most similar earlier event cases</h2>
+            <p data-i18n="similarHelp">Similarity uses pre-event structure, prior-day direction, range location, macro surprise, first-five-minute impulse, volume, event family, and overlap state.</p>
+          </div>
+          <span id="similarCaseMethod" class="sample-warning">Transparent weighted distance</span>
+        </div>
+        <div id="similarCasesGrid" class="similar-cases-grid"></div>
+      </section><section class="probability-section advanced-research-section" aria-labelledby="probabilityTitle">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker" data-i18n="observedOutcomes">Observed outcomes</p>
+            <h2 id="probabilityTitle" data-i18n="probabilities">CPI thesis probabilities</h2>
+          </div>
+          <p data-i18n="probabilityNote">Every percentage shows the observed count and a 95% Wilson interval.</p>
+        </div>
+        <div id="historicalProbabilityGrid" class="historical-probability-grid"></div>
+      </section><section class="expectancy-panel panel advanced-research-section" aria-labelledby="expectancyTitle">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker" data-i18n="tradeExpectancy">Automatic trade-expectancy research</p>
+            <h2 id="expectancyTitle" data-i18n="expectancyTitle">Did the directional model produce a usable return?</h2>
+            <p data-i18n="expectancyHelp">Read-only research with a fixed T+5m entry, target, stop, T+4h time exit, and explicit cost assumption.</p>
+          </div>
+          <span id="expectancyVerdict" class="quality-badge" data-quality="calibrating">RESEARCH ONLY</span>
+        </div>
+        <div id="expectancyGrid" class="expectancy-grid"></div>
+        <p id="expectancyAssumptions" class="table-note"></p>
+      </section><section class="market-context-panel panel advanced-research-section" aria-labelledby="marketContextTitle">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker" data-i18n="crossToolContext">Cross-tool context</p>
+            <h2 id="marketContextTitle" data-i18n="contextTitle">Current market state in one strip</h2>
+            <p data-i18n="contextHelp">Fresh local tool reads are shown when available; stale or missing scans are labeled rather than inferred.</p>
+          </div>
+          <span id="marketContextUpdated" class="sample-warning">Refreshes with the page</span>
+        </div>
+        <div class="market-context-grid">
+          <a href="../Liquidity/" class="context-card"><span data-i18n="liquidity">Liquidity</span><strong id="contextLiquidity">NO FRESH SCAN</strong><small id="contextLiquidityDetail">Open Liquidity to refresh</small></a>
+          <a href="../Exhaustion/" class="context-card"><span data-i18n="exhaustion">Exhaustion</span><strong id="contextExhaustion">NO FRESH SCAN</strong><small id="contextExhaustionDetail">Open Exhaustion to refresh</small></a>
+          <a href="../Correlation/" class="context-card"><span data-i18n="correlationNav">BTC &amp; S&amp;P Correlation</span><strong id="contextCorrelation">LOADING</strong><small id="contextCorrelationDetail">30-session relationship</small></a>
+          <a href="../" class="context-card"><span data-i18n="relativePerformance">Relative Performance</span><strong id="contextRelative">NO FRESH SNAPSHOT</strong><small id="contextRelativeDetail">Open Relative Performance to refresh</small></a>
+          <article class="context-card"><span data-i18n="coinbaseVolume">Coinbase volume</span><strong id="contextVolume">LOADING</strong><small id="contextVolumeDetail">Latest 5m versus recent median</small></article>
+        </div>
+      </section></details><details class="research-disclosure" id="dataStatus"><summary>Data health and sources</summary><section class="history-sync-bar" aria-label="Historical data status">
+        <div><p id="historySyncStatus" role="status">Checking completed event results...</p><small id="historyAssetNote">Coinbase BTC-USD spot candles</small></div>
+
+      </section><details id="historyCoverage" class="history-coverage">
+        <summary id="historyCoverageSummary">Data coverage</summary>
+        <p id="historyCoverageDetail"></p>
+      </details><section class="history-health" aria-labelledby="historyHealthTitle">
+        <h2 id="historyHealthTitle">Data health</h2>
+        <p id="historyHealthStatus" role="status">Waiting for background archive status.</p>
+        <details><summary>Asset coverage and official calendars</summary>
+          <div class="history-health-scroll"><table><thead><tr><th>Asset</th><th>Complete / due</th><th>Partial</th><th>Missing</th><th>Retry deferred</th></tr></thead><tbody id="historyHealthAssets"></tbody></table></div>
+          <div class="history-health-scroll"><table><thead><tr><th>Calendar source</th><th>Last success</th><th>Published through</th><th>Status</th></tr></thead><tbody id="historyHealthSources"></tbody></table></div>
+          <p id="historyHealthErrors"></p><ul id="historyCalendarChanges"></ul>
+        </details>
+      </section><footer class="history-footer">
+        <p id="historySourceLine" data-i18n="sourcePrices">BTC prices: Coinbase Exchange BTC-USD spot candles. CPI values: U.S. Bureau of Labor Statistics.</p>
+        <div>
+          <a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noreferrer">Latest CPI release</a>
+          <a href="https://www.bls.gov/news.release/ppi.nr0.htm" target="_blank" rel="noreferrer">Latest PPI release</a>
+          <a href="https://www.bls.gov/schedule/2026/09_sched_list.htm" target="_blank" rel="noreferrer">BLS schedule</a>
+          <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noreferrer">FOMC calendar</a>
+          <a href="https://www.bea.gov/news/schedule" target="_blank" rel="noreferrer">BEA schedule</a>
+          <a href="https://www.census.gov/retail/release_schedule.html" target="_blank" rel="noreferrer">Retail Sales schedule</a>
+          <a href="https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/" target="_blank" rel="noreferrer">ISM calendar</a>
+        </div>
+      </footer></details></main>
+
+    <script src="data.js?v=20260826-1"></script>
+    <script src="history-refresh.js?v=20261002-health1"></script>
+    <script src="focus-summary.js?v=20261003-consolidated1"></script>
+    <script src="app.js?v=20261003-consolidated1"></script>
+    <script src="import.js"></script><script src="../assets/site-language.js?v=20260812-1"></script>
+  </body>
+</html>

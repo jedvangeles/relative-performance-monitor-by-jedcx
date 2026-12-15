@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Beta Scalping Bot</title>
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/bot1-styles.css" />
+    <link rel="stylesheet" href="/assets/local.css" />
+    <link rel="stylesheet" href="beta.css" />
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main class="app-shell bot-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow" data-i18n="eyebrow">BTC-USD / 1 minute · Local edition</p>
+          <div class="jx-title">
+            <h1 data-i18n="title">Beta Scalping Bot</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+          <p class="tool-description" data-i18n="toolDescription">Closed Coinbase candles, EMA trend and RSI recovery. Research only.</p>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+            <label class="language-control">
+              <span data-i18n="language">Language</span>
+              <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="jx-status" role="status">
+            <p id="lastUpdatedValue" class="last-updated" data-i18n="lastUpdatedEmpty">Last updated --</p>
+            <div class="status-pill" id="statusPill" aria-live="polite" data-i18n="ready">Ready</div>
+          </div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a href="../" data-i18n="navRelative" title="Relative Performance">Relative Performance</a>
+          <a href="../Exhaustion/" data-i18n="navExhaustion" title="Exhaustion">Exhaustion</a>
+          <a href="../Liquidity/" data-i18n="navLiquidity" title="Liquidity">Liquidity</a>
+          <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a href="../Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../PremiumIndex/" title="Premium Index">Premium Index</a>
+          <a class="active" href="./" aria-current="page" data-i18n="navBot1" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a href="../MasterizingBot/" title="Masterizing Bot">Masterizing Bot</a>
+          <a href="../HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
+          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="fetchLiveButton" class="jx-refresh" type="button">
+          <span class="jx-ready">Refresh live data</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <section class="panel"><div class="panel-heading"><h2>Market inputs</h2><span class="count-badge">Coinbase BTC-USD</span></div>
+<div class="inputs">
+<label>History days<select id="days"><option value="1">1 day</option><option selected value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select></label>
+<label>Chart window<select id="window"><option value="120">2 hours</option><option value="360">6 hours</option><option value="1440" selected>24 hours</option><option value="2880">48 hours</option></select></label>
+<label>Refresh seconds<select id="refreshSeconds"><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="300">300 seconds</option></select></label>
+<label class="check"><input id="autoRefresh" type="checkbox">Auto refresh</label></div></section>
+<section class="metric-grid bot-metrics" id="metrics"><article class="metric-card"><span>Last price</span><strong id="last">--</strong></article><article class="metric-card"><span>Trend</span><strong id="trend">--</strong></article><article class="metric-card"><span>RSI / 14</span><strong id="rsi">--</strong></article><article class="metric-card"><span>Signals</span><strong id="count">--</strong></article><article class="metric-card"><span>Closed win rate</span><strong id="win">--</strong></article></section>
+<div class="layout"><section class="panel bot-chart-panel"><div class="panel-heading"><h2>BTC-USD Coinbase</h2><div class="chart-badges"><span class="count-badge">1m</span><label class="check"><input type="checkbox" id="ema" checked>EMA 55 / 200</label><label class="check"><input type="checkbox" id="marks" checked>Signals</label></div></div>
+<div id="betaChart" class="bot-chart"><div class="empty-state">Loading price, volume and RSI…</div></div><p id="readout" class="tool-description">Hover over the chart to inspect a candle.</p></section>
+<aside><section class="panel"><p class="eyebrow">Latest setup</p><h2 id="position">Waiting</h2><p id="levels"></p></section><section class="panel"><h2>Backtest summary</h2><div id="stats" class="tool-description">No candles loaded.</div></section>
+<section class="panel"><h2>Signal rules</h2><p class="tool-description">EMA 55 / 200 sets the trend. RSI must recover from an extreme while ADX is at least 26 and rising. The strategy uses an ATR stop capped at 3%, a 1.2% target and a 20-bar cooldown.</p></section></aside></div>
+<section class="panel"><div class="panel-heading"><h2>Signal history</h2><select id="side" aria-label="Filter side"><option value="">All sides</option><option value="long">Long</option><option value="short">Short</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Side</th><th>Entry</th><th>TP</th><th>SL</th><th>Exit</th><th>Result</th><th>Price return</th><th>Bars</th></tr></thead><tbody id="trades"></tbody></table></div>
+<p class="tool-description">Hypothetical trades using real candles. The return column excludes fees. Open trades are excluded from the closed win rate. No orders are placed.</p></section>
+</main><script src="/assets/bot1-engine.js"></script><script src="beta.js"></script><script src="/assets/site-language.js"></script><script src="/assets/local.js"></script></body></html>

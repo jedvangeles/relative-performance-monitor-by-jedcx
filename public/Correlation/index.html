@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BTC &amp; S&amp;P Correlation</title>
+    <meta name="description" content="BTC &amp; S&amp;P Correlation · Local market research by jedcx" />
+    <meta name="theme-color" content="#111615" />
+
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+
+    <link rel="stylesheet" href="../styles.css?v=20260804-1" />
+    <link rel="stylesheet" href="correlation.css?v=20260804-2" />
+    <script src="correlation.js?v=20260804-3" defer></script>
+    <link rel="stylesheet" href="/assets/local.css" />
+    <script defer src="/assets/local.js"></script>
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main class="app-shell correlation-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow">Cross-market return monitor</p>
+          <div class="jx-title">
+            <h1>BTC &amp; S&amp;P Correlation</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+          <p class="tool-description">Pearson correlation of Bitcoin and S&amp;P 500 daily log returns on completed shared sessions.</p>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+            <label class="language-control site-language-control">
+              <span>Language</span>
+              <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="jx-status" role="status">
+            <div class="status-pill loading" id="correlationStatus" aria-live="polite">Loading paired sessions</div>
+            <p class="last-updated" id="correlationUpdated">Last updated --</p>
+          </div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a href="../" title="Relative Performance">Relative Performance</a>
+          <a href="../Exhaustion/" title="Exhaustion">Exhaustion</a>
+          <a href="../Liquidity/" title="Liquidity">Liquidity</a>
+          <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a class="active" href="./" aria-current="page" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../PremiumIndex/" title="Premium Index">Premium Index</a>
+          <a href="../Bot1/" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a href="../MasterizingBot/" title="Masterizing Bot">Masterizing Bot</a>
+          <a href="../HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
+          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="refreshCorrelation" class="jx-refresh" type="button">
+          <span class="jx-ready">Refresh correlation</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <section class="correlation-overview" aria-label="Current correlation overview">
+        <article class="panel current-correlation-card" id="currentCorrelationCard">
+          <div class="current-correlation-copy">
+            <p class="correlation-kicker">Current read</p>
+            <h2 id="currentRegime">Waiting for data</h2>
+            <p id="currentSummary">The current read uses the latest 30 shared market sessions.</p>
+          </div>
+          <div class="current-correlation-value">
+            <span>30-session Pearson</span>
+            <strong id="currentCorrelation">--</strong>
+            <small id="currentDelta">Prior window --</small>
+          </div>
+          <div class="current-correlation-meta">
+            <span id="latestSession">Latest shared session --</span>
+            <span id="sharedObservations">-- paired closes</span>
+          </div>
+        </article>
+
+        <div class="window-grid" aria-label="Rolling correlation windows">
+          <article class="correlation-window" data-window="3">
+            <span>3D</span><strong id="corr3">--</strong><small id="state3">3 shared sessions</small>
+          </article>
+          <article class="correlation-window" data-window="7">
+            <span>7D</span><strong id="corr7">--</strong><small id="state7">7 shared sessions</small>
+          </article>
+          <article class="correlation-window" data-window="30">
+            <span>30D</span><strong id="corr30">--</strong><small id="state30">30 shared sessions</small>
+          </article>
+          <article class="correlation-window" data-window="63">
+            <span>3 months</span><strong id="corr63">--</strong><small id="state63">63 shared sessions</small>
+          </article>
+          <article class="correlation-window" data-window="126">
+            <span>6 months</span><strong id="corr126">--</strong><small id="state126">126 shared sessions</small>
+          </article>
+          <article class="correlation-window" data-window="252">
+            <span>1 year</span><strong id="corr252">--</strong><small id="state252">252 shared sessions</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel correlation-chart-panel" aria-labelledby="correlationChartTitle">
+        <div class="correlation-chart-header">
+          <div>
+            <p class="correlation-kicker">Cross-market relationship</p>
+            <h2 id="correlationChartTitle">BTC, S&amp;P 500, and correlation through time</h2>
+          </div>
+          <div class="chart-controls" aria-label="Chart period">
+            <button type="button" data-range="365">1Y</button>
+            <button type="button" class="active" data-range="1095">3Y</button>
+            <button type="button" data-range="1825">5Y</button>
+            <button type="button" data-range="all">All</button>
+          </div>
+        </div>
+        <div class="chart-legend" aria-label="Chart legend">
+          <span><i class="legend-line line-btc"></i>BTC price change</span>
+          <span><i class="legend-line line-sp"></i>S&amp;P 500 price change</span>
+          <span><i class="legend-line line-correlation"></i>30-session correlation</span>
+          <span class="legend-scale">Price change (left) | Correlation (right)</span>
+        </div>
+        <div class="correlation-chart-wrap" id="correlationChartWrap">
+          <svg id="correlationChart" viewbox="0 0 1000 380" preserveaspectratio="none" role="img" aria-label="BTC and S&amp;P 500 indexed price changes with rolling correlation">
+            <g id="chartGrid"></g>
+            <path id="chartLineBtc" class="chart-line chart-line-btc" d=""></path>
+            <path id="chartLineSp" class="chart-line chart-line-sp" d=""></path>
+            <path id="chartLineCorrelation" class="chart-line chart-line-correlation" d=""></path>
+            <line id="chartHoverLine" class="chart-hover-line" x1="0" x2="0" y1="24" y2="332"></line>
+            <circle id="chartHoverDotBtc" class="chart-hover-dot dot-btc" r="5"></circle>
+            <circle id="chartHoverDotSp" class="chart-hover-dot dot-sp" r="5"></circle>
+            <circle id="chartHoverDotCorrelation" class="chart-hover-dot dot-correlation" r="5"></circle>
+            <rect id="chartHitArea" class="chart-hit-area" x="64" y="24" width="870" height="308"></rect>
+          </svg>
+          <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div>
+        </div>
+        <div class="chart-foot">
+          <span id="chartStartDate">--</span>
+          <span>Market prices rebased to 0% at the selected range start</span>
+          <span id="chartEndDate">--</span>
+        </div>
+      </section>
+
+      <section class="correlation-detail-grid">
+        <article class="panel annual-panel">
+          <div class="panel-heading correlation-panel-heading">
+            <div>
+              <p class="correlation-kicker">Historical record</p>
+              <h2>Calendar-year correlation</h2>
+            </div>
+            <span class="count-badge" id="historyCoverage">-- years</span>
+          </div>
+          <div class="annual-table-wrap">
+            <table class="annual-table">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Correlation</th>
+                  <th>Regime</th>
+                  <th>Shared returns</th>
+                </tr>
+              </thead>
+              <tbody id="annualCorrelationRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="panel methodology-panel" aria-labelledby="methodologyTitle">
+          <p class="correlation-kicker">Methodology</p>
+          <h2 id="methodologyTitle">Completed shared sessions</h2>
+          <dl class="methodology-list">
+            <div><dt>BTC market</dt><dd>Coinbase BTC-USD daily close</dd></div>
+            <div><dt>S&amp;P market</dt><dd>FRED SP500 daily close</dd></div>
+            <div><dt>Input</dt><dd>Daily log returns</dd></div>
+            <div><dt>Statistic</dt><dd>Pearson correlation</dd></div>
+            <div><dt>Calendar</dt><dd>Dates observed by both markets</dd></div>
+            <div><dt>Refresh</dt><dd>After completed market data</dd></div>
+          </dl>
+          <div class="correlation-scale" aria-label="Correlation interpretation scale">
+            <span class="negative">-1</span><span class="neutral">0</span><span class="positive">+1</span>
+          </div>
+          <p class="methodology-note">
+            The 3D value is intentionally sensitive. The 30D, 3-month, and 1-year windows are more useful for regime context.
+          </p>
+          <p class="source-note" id="sourceNote">Preparing source data...</p>
+        </aside>
+      </section>
+    </main>
+    <script src="../assets/site-language.js?v=20260812-1"></script>
+  </body>
+</html>

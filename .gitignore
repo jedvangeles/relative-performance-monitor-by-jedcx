@@ -1,0 +1,23 @@
+# Keep personal data, connection settings and the Windows runtime off GitHub.
+/local-data/
+.env
+.env.*
+*.pem
+*.key
+node.exe
+node_modules/
+*.log
+*.tmp
+*.new
+*.zip
+*.pyc
+__pycache__/
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+/playwright-report/
+/test-results/
+/coverage/

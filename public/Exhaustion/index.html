@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exhaustion</title>
+    <meta name="description" content="Exhaustion · Local market research by jedcx" />
+    <meta name="theme-color" content="#111615" />
+
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261003-individual-restore1" />
+    <link rel="stylesheet" href="/assets/local.css" />
+    <script defer src="/assets/local.js"></script>
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main id="exhaustionApp" class="app-shell exhaustion-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow" data-i18n="eyebrow">Crypto exhaustion footprint monitor</p>
+          <div class="jx-title">
+            <h1 data-i18n="title">Exhaustion</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+          <p class="tool-description" data-i18n="toolDescription">Tracks footprint-style exhaustion, absorption, VWAP stretch, and RVOL context.</p>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+            <label class="language-control">
+              <span data-i18n="language">Language</span>
+              <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="jx-status" role="status">
+            <p id="lastUpdatedValue" class="last-updated" data-i18n="lastUpdatedEmpty">Last updated --</p>
+            <div class="status-pill" id="statusPill" aria-live="polite" data-i18n="ready">Ready</div>
+          </div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a href="../" data-i18n="navRelative" title="Relative Performance">Relative Performance</a>
+          <a class="active" href="./" aria-current="page" data-i18n="navExhaustion" title="Exhaustion">Exhaustion</a>
+          <a href="../Liquidity/" data-i18n="navLiquidity" title="Liquidity">Liquidity</a>
+          <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a href="../Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../PremiumIndex/" title="Premium Index">Premium Index</a>
+          <a href="../Bot1/" data-i18n="navBot1" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a href="../MasterizingBot/" title="Masterizing Bot">Masterizing Bot</a>
+          <a href="../HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
+          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="fetchLiveButton" class="jx-refresh" type="button">
+          <span class="jx-ready">Refresh live data</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <section class="control-grid exhaustion-control-grid" aria-label="Exhaustion settings">
+        <div class="panel settings-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="market">Market</h2>
+          </div>
+          <div class="field-grid two">
+            <label>
+              <span data-i18n="product">Product</span>
+              <select id="productId">
+                <option value="BTC-USD" selected>BTC-USD</option>
+                <option value="ETH-USD">ETH-USD</option>
+                <option value="SOL-USD">SOL-USD</option>
+                <option value="DOGE-USD">DOGE-USD</option>
+                <option value="LTC-USD">LTC-USD</option>
+                <option value="XRP-USD">XRP-USD</option>
+                <option value="CUSTOM" data-i18n="selectYourOwn">Select your own</option>
+                <option value="MULTI-6" data-i18n="sixCoinChartOnly">6 Coins - Chart only</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="timeframe">Timeframe</span>
+              <div class="readonly-control">15m</div>
+            </label>
+            <label id="customProductField" class="custom-product-field" hidden>
+              <span data-i18n="customProduct">Custom Coinbase product</span>
+              <input id="customProductId" type="text" autocomplete="off" placeholder="Example: AVAX-USD">
+            </label>
+            <label>
+              <span data-i18n="refreshSeconds">Refresh seconds</span>
+              <select id="refreshSeconds">
+                <option value="60" selected>60 seconds</option>
+                <option value="120">120 seconds</option>
+                <option value="300">300 seconds</option>
+              </select>
+            </label>
+            <label class="check inline-check">
+              <input id="autoRefresh" type="checkbox">
+              <span data-i18n="autoRefresh">Auto refresh</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section id="multiChartSection" class="multi-chart-section" aria-label="Six coin chart view" hidden>
+        <div id="multiChartGrid" class="multi-chart-grid"></div>
+      </section>
+
+      <section class="metrics-grid exhaustion-metrics" aria-label="Exhaustion summary">
+        <div class="metric score-metric">
+          <span data-i18n="exhaustionScore">Exhaustion score</span>
+          <div class="score-ring neutral" id="scoreRing"><strong>--</strong></div>
+        </div>
+        <div class="metric signal-metric">
+          <span data-i18n="signal">Signal</span>
+          <strong id="signalLabel" class="signal-text neutral">--</strong>
+          <small id="lastUpdated">Last candle --</small>
+        </div>
+        <div class="metric">
+          <span data-i18n="assetPrice">Asset price</span>
+          <strong id="priceValue">--</strong>
+        </div>
+        <div class="metric">
+          <span>RVOL</span>
+          <strong id="rvolValue">--</strong>
+        </div>
+        <div class="metric">
+          <span>VWAP Z</span>
+          <strong id="zScoreValue">--</strong>
+        </div>
+        <div class="metric">
+          <span data-i18n="absorption">Absorption</span>
+          <strong id="absorptionScore">--</strong>
+        </div>
+      </section>
+
+      <section class="visual-grid exhaustion-visual-grid" aria-label="Footprint views">
+        <div class="panel visual-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="exhaustionFootprint">Exhaustion Footprint</h2>
+            <div class="chart-badges">
+              <span class="count-badge vwap-badge" id="vwapBadge">VWAP --</span>
+              <span class="count-badge" data-i18n="view48h">48h view</span>
+            </div>
+          </div>
+          <div id="chartPanel" class="exhaustion-chart"></div>
+        </div>
+
+        <div class="panel visual-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="signalStack">Signal Stack</h2>
+          </div>
+          <div id="componentList" class="component-list"></div>
+        </div>
+      </section>
+
+      <section class="workspace-grid exhaustion-workspace">
+        <div class="exhaustion-sidebar">
+          <div class="panel last-signals-panel">
+            <div class="panel-heading">
+              <h2 data-i18n="last10Signals">Last 10 Footprint Signals</h2>
+            </div>
+            <div id="lastSignalList" class="last-signal-list"></div>
+          </div>
+          <div class="panel follow-through-panel">
+            <div class="panel-heading">
+              <h2 data-i18n="followThroughStats">Follow-Through Stats</h2>
+            </div>
+            <div id="followThroughPanel" class="follow-through-panel-content"></div>
+          </div>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="history15m">15 Min History (Last 6 hours)</h2>
+            <div class="legend">
+              <span class="dot bull"></span> <span data-i18n="bottom">Bottom</span>
+              <span class="dot bear"></span> <span data-i18n="top">Top</span>
+              <span class="dot flat"></span> <span data-i18n="watch">Watch</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="time">Time</th>
+                  <th data-i18n="close">Close</th>
+                  <th data-i18n="move">Move</th>
+                  <th data-i18n="low">Low</th>
+                  <th data-i18n="high">High</th>
+                  <th data-i18n="signal">Signal</th>
+                </tr>
+              </thead>
+              <tbody id="footprintBody"></tbody>
+            </table>
+          </div>
+          <div id="historyPager" class="history-pager" aria-label="15-minute history pages"></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p data-i18n="disclaimer">
+          Uses public Coinbase candle data as an OHLCV proxy for exhaustion footprint research.
+          This is not financial advice.
+        </p>
+      </footer>
+    </main>
+
+    <script src="../assets/local-only-nav.js?v=20260519-2"></script>
+    <script src="engine.js?v=20260807-1"></script>
+    <script src="app.js?v=20261003-individual-restore1"></script>
+    <script src="../assets/site-language.js?v=20260812-1"></script>
+  </body>
+</html>

@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relative Performance Alert</title>
+    <meta name="description" content="Relative Performance Alert · Local market research by jedcx" />
+    <meta name="theme-color" content="#111615" />
+
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+
+    <link rel="stylesheet" href="styles.css?v=20260507-1" />
+    <link rel="stylesheet" href="/assets/local.css" />
+    <script defer src="/assets/local.js"></script>
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main class="app-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow" data-i18n="eyebrow">BTC-relative rotation monitor</p>
+          <div class="jx-title">
+            <h1 class="jx-long-title">Relative Performance Alert</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+          <p class="tool-description" data-i18n="relativeDescription">Ranks crypto strength against BTC and maps rotation across the market.</p>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+            <label class="language-control">
+              <span data-i18n="language">Language</span>
+              <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="jx-status" role="status">
+            <p id="lastUpdatedValue" class="last-updated">Last updated --</p>
+            <div class="status-pill" id="statusPill" aria-live="polite">Ready</div>
+          </div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a class="active" href="./" aria-current="page" title="Relative Performance">Relative Performance</a>
+          <a href="Exhaustion/" title="Exhaustion">Exhaustion</a>
+          <a href="Liquidity/" title="Liquidity">Liquidity</a>
+          <a href="LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a href="Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="PremiumIndex/" title="Premium Index">Premium Index</a>
+          <a href="Bot1/" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a href="MasterizingBot/" title="Masterizing Bot">Masterizing Bot</a>
+          <a href="HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
+          <a href="ProximityLevel/" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="fetchLiveButton" class="jx-refresh" type="button">
+          <span class="jx-ready">Refresh live data</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <section class="quick-grid" aria-label="Quick setup">
+        <div class="panel preset-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="presetModes">Preset Modes</h2>
+            <span id="presetStatus" class="count-badge" data-i18n="manualMode">Manual</span>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="ghost preset-button" data-preset="scalp" data-i18n="presetScalp">Scalp</button>
+            <button type="button" class="ghost preset-button" data-preset="intraday" data-i18n="presetIntraday">Intraday</button>
+            <button type="button" class="ghost preset-button" data-preset="swing" data-i18n="presetSwing">Swing</button>
+          </div>
+          <p class="input-note" data-i18n="presetNote">
+            Presets adjust timeframe, refresh speed, minimum flip, and Telegram threshold. BTC and USD stay fixed.
+          </p>
+        </div>
+      </section>
+
+      <section class="control-grid" aria-label="Alert settings">
+        <div class="panel settings-panel">
+          <div class="panel-heading">
+            <h2>Base</h2>
+          </div>
+          <div class="field-grid two">
+            <label>
+              <span>Base symbol</span>
+              <input id="baseSymbol" readonly value="BTC" autocomplete="off">
+            </label>
+            <label>
+              <span>Timeframe</span>
+              <select id="timeframe">
+                <option>1m</option>
+                <option>5m</option>
+                <option>15m</option>
+                <option selected>1h</option>
+                <option>6h</option>
+                <option>1D</option>
+              </select>
+            </label>
+            <label>
+              <span>Previous BTC move %</span>
+              <input id="previousBaseMove" type="number" placeholder="From scan" step="any">
+            </label>
+            <label>
+              <span>Current BTC move %</span>
+              <input id="currentBaseMove" type="number" placeholder="From scan" step="any">
+            </label>
+          </div>
+        </div>
+
+        <div class="panel settings-panel">
+          <div class="panel-heading">
+            <h2>Alerts</h2>
+          </div>
+          <div class="field-grid two">
+            <label><span>Alert grade %</span><input id="gradeLimit" type="number" min="0" step="0.1" value="3"></label>
+            <label>
+              <span>Minimum flip %</span>
+              <input id="minimumFlip" type="number" min="0" step="0.01" value="0.1">
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label class="check">
+              <input id="soundToggle" type="checkbox" checked>
+              <span>Sound</span>
+            </label>
+            <label class="check">
+              <input id="desktopToggle" type="checkbox">
+              <span>Desktop notice</span>
+            </label>
+            <label class="check">
+              <input id="storeSnapshot" type="checkbox" checked>
+              <span>Remember snapshot</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel settings-panel">
+          <div class="panel-heading">
+            <h2>Market Data</h2>
+          </div>
+          <div class="field-grid two">
+            <label>
+              <span>Data source</span>
+              <select id="dataSource">
+                <option value="csv">CSV snapshot</option>
+                <option value="live" selected>Live candles</option>
+              </select>
+            </label>
+            <label>
+              <span>Provider</span>
+              <select id="marketProvider">
+                <option value="coinbase" selected>Coinbase + CoinGecko Fallback</option>
+              </select>
+            </label>
+            <label>
+              <span>Quote asset</span>
+              <input id="quoteAsset" readonly value="USD" autocomplete="off">
+            </label>
+            <label>
+              <span>Refresh seconds</span>
+              <select id="refreshSeconds">
+                <option value="60" selected>60 seconds</option>
+                <option value="120">120 seconds</option>
+                <option value="300">300 seconds</option>
+              </select>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label class="check">
+              <input id="autoRefresh" type="checkbox">
+              <span>Auto refresh</span>
+            </label>
+            <label class="check">
+              <input id="excludeStablecoins" type="checkbox" checked>
+              <span>Exclude stablecoins</span>
+            </label>
+            <label class="check">
+              <input id="excludeWrapped" type="checkbox" checked>
+              <span>Exclude wrapped</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section id="telegramPanel" class="panel telegram-panel" aria-label="Telegram alert settings" hidden>
+        <div class="panel-heading">
+          <h2>Telegram Alerts</h2>
+          <span id="telegramStatus" class="count-badge">Off</span>
+        </div>
+        <div class="telegram-grid">
+          <label class="check telegram-enable">
+            <input id="telegramEnabled" type="checkbox">
+            <span>Enable Telegram</span>
+          </label>
+          <label>
+            <span>Bot token</span>
+            <input id="telegramToken" type="password" autocomplete="off" placeholder="123456:ABC...">
+          </label>
+          <label>
+            <span>Group chat ID</span>
+            <input id="telegramChatId" autocomplete="off" placeholder="-1001234567890">
+          </label>
+          <label>
+            <span>Alert threshold %</span>
+            <input id="telegramMinDeviation" type="number" min="0" step="0.1" value="3">
+          </label>
+          <label>
+            <span>Top alerts</span>
+            <input id="telegramTopN" type="number" min="1" max="25" step="1" value="10">
+          </label>
+          <label>
+            <span>Cooldown hours</span>
+            <input id="telegramCooldownHours" type="number" min="0" step="0.5" value="4">
+          </label>
+          <label class="check">
+            <input id="telegramConfirm" type="checkbox">
+            <span>Confirm 2 scans</span>
+          </label>
+          <label class="check">
+            <input id="telegramRemember" type="checkbox">
+            <span>Remember settings</span>
+          </label>
+          <button type="button" class="ghost" id="telegramTestButton">Test</button>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel input-panel">
+          <div class="panel-heading">
+            <h2 id="tokenTitle">Token Index</h2>
+            <select id="watchlist" aria-label="Token watchlist">
+              <option value="cmc">Saved CMC Top 100</option>
+              <option value="gecko">CoinGecko Top 100</option>
+            </select>
+            <div class="button-row">
+              <button type="button" class="ghost" id="clearButton" hidden>Clear</button>
+              <button type="button" class="ghost" id="exportButton">Export alerts</button>
+              <button type="button" id="analyzeButton" hidden>Analyze flips</button>
+            </div>
+          </div>
+          <textarea id="csvInput" readonly spellcheck="false" aria-label="Token Index" aria-describedby="tokenNote"></textarea>
+          <textarea id="snapshotInput" hidden spellcheck="false" aria-label="Manual CSV snapshot" aria-describedby="tokenNote"></textarea>
+          <p class="input-note" id="tokenNote">Scans use two closed candles.</p>
+        </div>
+
+        <div class="panel alert-panel">
+          <div class="panel-heading">
+            <h2>Live Alerts</h2>
+            <div class="button-row">
+              <label class="check compact-check">
+                <input id="telegramGradeOnly" type="checkbox">
+                <span>Telegram-grade</span>
+              </label>
+              <span id="alertCount" class="count-badge">0</span>
+            </div>
+          </div>
+          <div id="alertList" class="alert-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <details id="explainerPanel" class="panel explainer-panel" aria-label="Signal explainer" hidden><summary>Inspect signal reasons</summary>
+        <div class="panel-heading">
+          <div class="heading-stack">
+            <h2 data-i18n="signalExplainer">Signal Explainer</h2>
+            <p class="last-updated" data-i18n="signalExplainerNote">
+              Shows why top coins did or did not qualify for a Telegram-style signal.
+            </p>
+          </div>
+          <span id="explainerCount" class="count-badge">0 checked</span>
+        </div>
+        <div id="explainerList" class="explainer-list">
+          <div class="empty-state" data-i18n="explainerEmpty">Fetch live data to see signal reasons.</div>
+        </div>
+      </details>
+
+      <section class="metrics-grid" aria-label="Market summary">
+        <div class="metric">
+          <span>Tracked</span>
+          <strong id="trackedCount">0</strong>
+        </div>
+        <div class="metric bullish">
+          <span>Bullish flips</span>
+          <strong id="bullishCount">0</strong>
+        </div>
+        <div class="metric bearish">
+          <span>Bearish flips</span>
+          <strong id="bearishCount">0</strong>
+        </div>
+        <div class="metric">
+          <span>Top coin</span>
+          <strong id="strongestValue">0.00%</strong>
+        </div>
+      </section>
+
+      <section class="ops-grid" aria-label="Operational summary">
+        <div class="panel ops-panel">
+          <div class="panel-heading">
+            <h2>Market Regime</h2>
+            <span id="regimeLabel" class="count-badge">Waiting</span>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span>Outperforming</span>
+              <strong id="regimeOutperforming">0</strong>
+            </div>
+            <div>
+              <span>Underperforming</span>
+              <strong id="regimeUnderperforming">0</strong>
+            </div>
+            <div>
+              <span>3%+ deviations</span>
+              <strong id="regimeDeviationCount">0</strong>
+            </div>
+            <div>
+              <span>BTC move</span>
+              <strong id="regimeBtcMove">0.00%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel ops-panel">
+          <div class="panel-heading">
+            <h2>Scan Coverage</h2>
+            <span id="coverageLoaded" class="count-badge">0 loaded</span>
+          </div>
+          <div class="coverage-grid">
+            <div><span>Coinbase</span><strong id="coverageCoinbase">0</strong></div>
+            <div><span>CoinGecko</span><strong id="coverageCoingecko">0</strong></div>
+            <div><span>Filtered</span><strong id="coverageFiltered">0</strong></div>
+            <div><span>Skipped</span><strong id="coverageSkipped">0</strong></div>
+          </div>
+          <details class="coverage-details">
+            <summary>Filtered coins</summary>
+            <p id="coverageFilteredList">None</p>
+          </details>
+          <details class="coverage-details">
+            <summary>Skipped coins</summary>
+            <p id="coverageSkippedList">None</p>
+          </details>
+        </div>
+
+        <div class="panel ops-panel">
+          <div class="panel-heading">
+            <h2>History Memory</h2>
+            <button type="button" class="ghost" id="clearHistoryButton">Clear history</button>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span>Snapshots</span>
+              <strong id="historySnapshotCount">0</strong>
+            </div>
+            <div>
+              <span>Leader streak</span>
+              <strong id="historyLeaderStreak">--</strong>
+            </div>
+            <div>
+              <span>Frequent leader</span>
+              <strong id="historyFrequentLeader">--</strong>
+            </div>
+            <div>
+              <span>Span</span>
+              <strong id="historySpan">--</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="visual-grid" aria-label="Relative performance visuals">
+        <div class="panel visual-panel">
+          <div class="panel-heading">
+            <h2>Relative Strength Leaderboard</h2>
+            <span class="count-badge" id="leaderboardCount">Top 0</span>
+          </div>
+          <div id="leaderboardChart" class="leaderboard-chart"></div>
+        </div>
+
+        <div class="panel visual-panel">
+          <div class="panel-heading">
+            <h2>Rotation Map</h2>
+            <span class="count-badge">RS x Accel</span>
+          </div>
+          <div id="rotationMap" class="rotation-map"></div>
+        </div>
+      </section>
+
+      <section class="panel heatmap-panel">
+        <div class="panel-heading">
+          <h2>Tier Heatmap</h2>
+          <div class="legend">
+            <span class="dot bull"></span> Outperforming
+            <span class="dot bear"></span> Underperforming
+          </div>
+        </div>
+        <div id="tierHeatmap" class="tier-heatmap"></div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <div class="heading-stack">
+            <h2>Index Results</h2>
+          </div>
+          <div class="legend">
+            <span class="dot bull"></span> Outperforming
+            <span class="dot bear"></span> Underperforming
+            <span class="dot flat"></span> Matched
+          </div>
+        </div>
+        <div class="results-tools" aria-label="Index result filters">
+          <label>
+            <span>Token</span>
+            <input id="tokenSearch" placeholder="Search coin" autocomplete="off">
+          </label>
+          <label>
+            <span>Status</span>
+            <select id="statusFilter">
+              <option value="all" selected>All status</option>
+              <option value="outperforming">Outperforming</option>
+              <option value="underperforming">Underperforming</option>
+              <option value="matched">Matched</option>
+            </select>
+          </label>
+          <label>
+            <span>Flip</span>
+            <select id="signalFilter">
+              <option value="all" selected>All flip states</option>
+              <option value="flips">Crossovers only</option>
+              <option value="bullish">Bullish flip</option>
+              <option value="bearish">Bearish flip</option>
+              <option value="none">No flip</option>
+            </select>
+          </label>
+          <label>
+            <span>Tier</span>
+            <select id="tierFilter">
+              <option value="all" selected>All tiers</option>
+            </select>
+          </label>
+          <label>
+            <span>Sort</span>
+            <select id="sortBy">
+              <option value="top-rs" selected>Top relative strength</option>
+              <option value="bottom-rs">Weakest relative strength</option>
+              <option value="abs-rs">Biggest deviation</option>
+              <option value="acceleration">Acceleration</option>
+              <option value="current-move">Token move</option>
+              <option value="symbol">Symbol</option>
+            </select>
+          </label>
+          <div class="result-count" id="visibleResultCount">Showing 0 / 0</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Token</th>
+                <th>Prev move</th>
+                <th>Current move</th>
+                <th>Prev RS</th>
+                <th>Current RS</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Tier</th>
+                <th>Source</th>
+                <th>Trend</th>
+                <th>Flip</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p data-i18n="disclaimer">
+          Market data is for monitoring and research only. This tool is not financial advice.
+        </p>
+      </footer>
+    </main>
+
+    <script src="assets/local-only-nav.js?v=20260519-2"></script>
+    <script src="engine.js?v=20260506-2"></script>
+    <script src="app.js?v=20260519-2"></script>
+    <script src="assets/site-language.js?v=20260812-1"></script>
+  </body>
+</html>

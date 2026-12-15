@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liquidity Heatmap</title>
+    <meta name="description" content="Liquidity Heatmap · Local market research by jedcx" />
+    <meta name="theme-color" content="#111615" />
+
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20260507-2" />
+    <link rel="stylesheet" href="/assets/local.css" />
+    <script defer src="/assets/local.js"></script>
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main class="app-shell liquidity-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow" data-i18n="eyebrow">Coinbase spot order-book heatmap</p>
+          <div class="jx-title">
+            <h1 data-i18n="title">Liquidity Heatmap</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+          <p class="tool-description" data-i18n="toolDescription">Maps visible Coinbase spot order-book walls around the current market.</p>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+            <label class="language-control">
+              <span data-i18n="language">Language</span>
+              <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="jx-status" role="status">
+            <p id="lastUpdatedValue" class="last-updated" data-i18n="lastUpdatedEmpty">Last updated --</p>
+            <div class="status-pill" id="statusPill" aria-live="polite" data-i18n="ready">Ready</div>
+          </div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a href="../" data-i18n="navRelative" title="Relative Performance">Relative Performance</a>
+          <a href="../Exhaustion/" data-i18n="navExhaustion" title="Exhaustion">Exhaustion</a>
+          <a class="active" href="./" aria-current="page" data-i18n="navLiquidity" title="Liquidity">Liquidity</a>
+          <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a href="../Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../PremiumIndex/" title="Premium Index">Premium Index</a>
+          <a href="../Bot1/" data-i18n="navBot1" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a href="../MasterizingBot/" title="Masterizing Bot">Masterizing Bot</a>
+          <a href="../HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
+          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="fetchLiveButton" class="jx-refresh" type="button">
+          <span class="jx-ready">Refresh live data</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <section class="control-grid liquidity-control-grid" aria-label="Liquidity settings">
+        <div class="panel settings-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="market">Market</h2>
+            <span class="count-badge" data-i18n="spotOnly">Spot order book</span>
+          </div>
+          <div class="field-grid two">
+            <label>
+              <span data-i18n="product">Product</span>
+              <select id="productId">
+                <option value="BTC-USD" selected>BTC-USD</option>
+                <option value="ETH-USD">ETH-USD</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="depth">Depth range</span>
+              <select id="depthPercent">
+                <option value="1.25" selected>±1.25%</option>
+                <option value="2.5">±2.5%</option>
+                <option value="5">±5%</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="refreshSeconds">Refresh seconds</span>
+              <select id="refreshSeconds">
+                <option value="60" selected>60 seconds</option>
+                <option value="120">120 seconds</option>
+                <option value="300">300 seconds</option>
+              </select>
+            </label>
+            <label class="check inline-check">
+              <input id="autoRefresh" type="checkbox">
+              <span data-i18n="autoRefresh">Auto refresh</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-grid liquidity-metrics" aria-label="Liquidity summary">
+        <div class="metric">
+          <span data-i18n="midPrice">Mid price</span>
+          <strong id="midPriceValue">--</strong>
+        </div>
+        <div class="metric">
+          <span data-i18n="spread">Spread</span>
+          <strong id="spreadValue">--</strong>
+        </div>
+        <div class="metric bullish">
+          <span data-i18n="bidLiquidity">Bid liquidity</span>
+          <strong id="bidLiquidityValue">--</strong>
+        </div>
+        <div class="metric bearish">
+          <span data-i18n="askLiquidity">Ask liquidity</span>
+          <strong id="askLiquidityValue">--</strong>
+        </div>
+        <div class="metric">
+          <span data-i18n="imbalance">Imbalance</span>
+          <strong id="imbalanceValue">--</strong>
+        </div>
+      </section>
+
+      <section class="visual-grid liquidity-visual-grid" aria-label="Liquidity heatmap views">
+        <div class="panel visual-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="heatmapTitle">Visible Liquidity Heatmap</h2>
+            <div class="chart-badges">
+              <span class="count-badge" id="sequenceBadge">Seq --</span>
+              <span class="count-badge" data-i18n="currentSnapshot">Current snapshot</span>
+            </div>
+          </div>
+          <div id="heatmapPanel" class="liquidity-heatmap"></div>
+        </div>
+
+        <div class="panel visual-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="topWalls">Top Liquidity Walls</h2>
+          </div>
+          <div id="wallList" class="wall-list"></div>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <h2 data-i18n="depthLadder">Depth Ladder</h2>
+          <div class="legend">
+            <span class="dot bull"></span> <span data-i18n="bids">Bids</span>
+            <span class="dot bear"></span> <span data-i18n="asks">Asks</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="side">Side</th>
+                <th data-i18n="priceZone">Price zone</th>
+                <th data-i18n="size">Size</th>
+                <th data-i18n="notional">Notional</th>
+                <th data-i18n="orders">Orders</th>
+                <th data-i18n="strength">Strength</th>
+              </tr>
+            </thead>
+            <tbody id="ladderBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p data-i18n="disclaimer">
+          This page shows visible Coinbase spot order-book liquidity only. It is not a futures liquidation map and is not financial advice.
+        </p>
+      </footer>
+    </main>
+
+    <script src="../assets/local-only-nav.js?v=20260519-2"></script>
+    <script src="engine.js?v=20260507-1"></script>
+    <script src="app.js?v=20260519-1"></script>
+    <script src="../assets/site-language.js?v=20260812-1"></script>
+  </body>
+</html>

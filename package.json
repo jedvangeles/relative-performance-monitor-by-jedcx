@@ -1,0 +1,14 @@
+{
+  "name": "relative-performance-tool",
+  "version": "6.0.0",
+  "description": "Dashboards for comparing crypto markets, checking BTC history and reviewing economic events.",
+  "author": "jedcx (https://kasbu.bio/jedcx)",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/validate.js && node tests/routes.js && node tests/railway.js",
+    "check:feeds": "node verify.js"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,81 @@
+.bot-shell .panel {
+  padding: 16px;
+}
+.inputs,
+.layout,
+aside {
+  display: grid;
+  gap: 16px;
+}
+.inputs {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+}
+.inputs .check {
+  height: 42px;
+}
+.layout {
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+  margin-bottom: 16px;
+}
+aside {
+  align-content: start;
+}
+.bot-chart {
+  min-height: 260px;
+  display: grid;
+  align-items: center;
+}
+.bot-chart svg {
+  height: auto;
+  cursor: crosshair;
+}
+.bot-chart svg text {
+  fill: #a5b9b3;
+  font: 13px system-ui;
+}
+.bot-chart svg .axis {
+  font-size: 12px;
+}
+.bot-metrics {
+  margin-top: 16px;
+}
+.metric-card strong {
+  font-size: clamp(16px, 1.65vw, 25px);
+}
+#stats p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+#levels {
+  line-height: 1.6;
+  color: var(--muted);
+}
+#side {
+  max-width: 155px;
+}
+.table-wrap {
+  overflow: auto;
+  max-height: 520px;
+}
+.loss {
+  color: var(--bear);
+}
+.gain {
+  color: var(--bull);
+}
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .inputs,
+  .bot-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bot-chart {
+    min-height: 0;
+  }
+}

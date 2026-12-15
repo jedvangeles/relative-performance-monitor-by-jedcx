@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masterizing Bot</title>
+    <meta name="description" content="Masterizing Bot · Local market research by jedcx" />
+    <meta name="theme-color" content="#070d0c" />
+
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/bot1-styles.css?v=20260526-1" />
+    <link rel="stylesheet" href="styles.css?v=20260903-rolling-health1" />
+    <link rel="stylesheet" href="/assets/local.css" />
+    <script defer src="/assets/local.js"></script>
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main class="app-shell bot-shell master-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow">BTC-USD / Trading floor</p>
+
+          <div class="jx-title">
+            <h1>Masterizing Bot</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+            <label class="language-control site-language-control">
+              <span>Language</span>
+              <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="jx-status" role="status">
+            <p id="lastUpdatedValue" class="last-updated">Last updated --</p>
+            <div class="status-pill" id="statusPill" aria-live="polite">Ready</div>
+          </div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a href="../" title="Relative Performance">Relative Performance</a>
+          <a href="../Exhaustion/" title="Exhaustion">Exhaustion</a>
+          <a href="../Liquidity/" title="Liquidity">Liquidity</a>
+          <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a href="../Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../PremiumIndex/" title="Premium Index">Premium Index</a>
+          <a href="../Bot1/" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a class="active" href="./" aria-current="page" title="Masterizing Bot">Masterizing Bot</a>
+          <a href="../HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
+          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="fetchLiveButton" class="jx-refresh" type="button">
+          <span class="jx-ready">Refresh live data</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <section class="floor-context-strip" aria-label="Trading system context">
+        <div><span>Reference market</span><strong>Coinbase BTC-USD</strong></div>
+        <div><span>Signal stack</span><strong>1m entry / 15m context</strong></div>
+        <div><span>Futures reference</span><strong>BloFin BTC-USDT perpetual</strong></div>
+        <div><span>Production mode</span><strong>Causal no-repaint</strong></div>
+      </section>
+
+      <aside class="floor-left-rail" aria-label="Market controls">
+      <section class="panel floor-diagnostics-panel" aria-label="Signal diagnostics">
+        <div class="panel-heading">
+          <h2>Signals &amp; Diagnostics</h2>
+          <span class="floor-live-dot">Causal</span>
+        </div>
+        <dl class="floor-diagnostic-list">
+          <div><dt>Bot status</dt><dd id="diagnosticBotStatus">Waiting</dd></div>
+          <div><dt>Guarded signals</dt><dd id="diagnosticGuardedValue">--</dd></div>
+          <div><dt>Dry-run mode</dt><dd id="diagnosticDryRunValue">--</dd></div>
+          <div><dt>Latest signal</dt><dd id="diagnosticLastSignalValue">--</dd></div>
+          <div><dt>Next refresh</dt><dd id="diagnosticRefreshValue">Manual</dd></div>
+          <div><dt>Repaint policy</dt><dd class="positive">Disabled</dd></div>
+          <div><dt>Entry timing</dt><dd>Closed 1m candles</dd></div>
+          <div><dt>Trend context</dt><dd>15m + 4h</dd></div>
+        </dl>
+      </section>
+      <section class="control-grid bot-control-grid" aria-label="Masterizing bot settings">
+        <div class="panel settings-panel">
+          <div class="panel-heading">
+            <h2>Master Inputs</h2>
+            <span class="count-badge">Coinbase BTC-USD</span>
+          </div>
+          <div class="field-grid two">
+            <label>
+              <span>Product</span>
+              <div class="readonly-control">BTC-USD</div>
+            </label>
+            <label>
+              <span>Intervals</span>
+              <div class="readonly-control">1m bot / 15m exhaustion</div>
+            </label>
+            <label>
+              <span>History days</span>
+              <select id="historyDays">
+                <option value="3" selected>3 days</option>
+                <option value="7">7 days</option>
+                <option value="30">30 days</option>
+                <option value="60">60 days</option>
+                <option value="90">90 days</option>
+                <option value="200">200 days</option>
+                <option value="since-2025-10-01">Since Oct 1, 2025</option>
+                <option value="365">365 days</option>
+                <option value="730">2 years</option>
+                <option value="1095">3 years</option>
+                <option value="1460">4 years</option>
+                <option value="1825">5 years</option>
+              </select>
+            </label>
+            <label>
+              <span>Refresh seconds</span>
+              <select id="refreshSeconds">
+                <option value="60" selected>60 seconds</option>
+                <option value="120">120 seconds</option>
+                <option value="300">300 seconds</option>
+              </select>
+            </label>
+            <label class="check inline-check">
+              <input id="autoRefresh" type="checkbox">
+              <span>Auto refresh</span>
+            </label>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="scan-row master-scan-row" aria-label="Live scan">
+
+        <div id="loadProgress" class="load-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+          <div class="load-progress-track">
+            <span id="loadProgressFill"></span>
+          </div>
+          <span id="loadProgressText">Waiting...</span>
+        </div>
+        <small id="candleCacheStatus" role="status" style="display:block;max-width:100%;overflow-wrap:anywhere">Candle storage: not checked</small>
+      </section>
+
+      <section class="panel floor-routing-panel" aria-label="Market routing summary">
+        <div class="panel-heading"><h2>Market Routing</h2><span class="floor-live-dot">Live</span></div>
+        <dl class="floor-routing-list">
+          <div><dt>Data</dt><dd>Coinbase spot</dd></div>
+          <div><dt>Entry / TP</dt><dd>Limit / Limit</dd></div>
+          <div><dt>SL / BE</dt><dd>Market / Market</dd></div>
+          <div><dt>Refresh</dt><dd>Closed 1m candles</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel floor-strategy-panel" aria-label="Production strategy guardrails">
+        <div class="panel-heading"><h2>Production Guardrails</h2><span class="count-badge">Active</span></div>
+        <dl class="floor-diagnostic-list">
+          <div><dt>Risk stop</dt><dd>ATR 18 / max 3%</dd></div>
+          <div><dt>SL pauses</dt><dd>60b / 4 SL: 2,160b</dd></div>
+          <div><dt>Plain RSI risk</dt><dd>10-trade side WR &lt; 50%: 25% until TP</dd></div>
+          <div><dt>Stale cleanup</dt><dd>1,920b / MFE 0.25%</dd></div>
+          <div><dt>Fib wait</dt><dd>720 bars</dd></div>
+          <div><dt>Context recovery</dt><dd>240 bars</dd></div>
+          <div><dt>BE trigger / lock</dt><dd>1.00% / 0.03%</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel floor-system-panel" aria-label="Masterizing signal pipeline">
+        <div class="panel-heading">
+          <h2>Signal Pipeline</h2>
+          <span class="floor-system-state">Causal</span>
+        </div>
+        <ol class="floor-system-flow">
+          <li>
+            <span class="floor-flow-index">1</span>
+            <div><strong>Observe</strong><small>Coinbase closed 1m candle</small></div>
+          </li>
+          <li>
+            <span class="floor-flow-index">2</span>
+            <div><strong>Confirm</strong><small>15m context and 4h bias</small></div>
+          </li>
+          <li>
+            <span class="floor-flow-index">3</span>
+            <div><strong>Protect</strong><small>Fib, ATR, cooldown, and BE rules</small></div>
+          </li>
+          <li>
+            <span class="floor-flow-index">4</span>
+            <div><strong>Route</strong><small>Local signal history · no orders sent</small></div>
+          </li>
+        </ol>
+      </section>
+
+      </aside>
+
+      <section class="floor-operations" aria-label="Alerts and exchange operations">
+        <div class="floor-section-heading">
+          <div><p class="eyebrow">Operations</p><h2>Alert &amp; Execution Console</h2></div>
+          <span class="count-badge">Local control surface</span>
+        </div>
+      <section id="masterTelegramPanel" class="panel master-telegram-panel" aria-label="Local Telegram signal notifications" hidden>
+        <div class="panel-heading">
+          <div>
+            <h2>Telegram Signal Notifications</h2>
+            <p class="panel-subtitle">Local only. Sends Masterizing Bot entries, BE locks, and exits to your Telegram group.</p>
+          </div>
+          <span id="telegramStatus" class="count-badge">Local only</span>
+        </div>
+        <div class="master-telegram-layout">
+          <div class="telegram-grid master-telegram-grid">
+            <label class="check telegram-enable">
+              <input id="telegramEnabled" type="checkbox">
+              <span>Enable Telegram</span>
+            </label>
+            <label>
+              <span>Bot token</span>
+              <input id="telegramToken" type="password" autocomplete="off" placeholder="123456:ABC...">
+            </label>
+            <label>
+              <span>Group chat ID 1</span>
+              <input id="telegramChatId" autocomplete="off" placeholder="-1001234567890">
+            </label>
+            <label>
+              <span>Group chat ID 2</span>
+              <input id="telegramChatId2" autocomplete="off" placeholder="Optional">
+            </label>
+            <label>
+              <span>Group chat ID 3</span>
+              <input id="telegramChatId3" autocomplete="off" placeholder="Optional">
+            </label>
+            <label>
+              <span>Send events newer than</span>
+              <select id="telegramEventWindow">
+                <option value="60">60 minutes</option>
+                <option value="240" selected>4 hours</option>
+                <option value="720">12 hours</option>
+                <option value="1440">24 hours</option>
+              </select>
+            </label>
+            <label class="check">
+              <input id="telegramSendEntries" type="checkbox" checked>
+              <span>Entries</span>
+            </label>
+            <label class="check">
+              <input id="telegramSendBe" type="checkbox" checked>
+              <span>BE updates</span>
+            </label>
+            <label class="check">
+              <input id="telegramSendExits" type="checkbox" checked>
+              <span>Exits</span>
+            </label>
+            <label class="check">
+              <input id="telegramRemember" type="checkbox">
+              <span>Remember settings</span>
+            </label>
+            <button type="button" class="ghost" id="telegramTestButton">Test</button>
+            <button type="button" class="ghost" id="telegramSendLastButton">Send last signal</button>
+          </div>
+          <div class="telegram-preview-panel">
+            <div id="telegramPreview" class="master-telegram-preview neutral">
+              <span class="telegram-signal-dot neutral"></span>
+              <div>
+                <strong>Waiting for live signal</strong>
+                <p>Load the chart to preview the latest local notification event.</p>
+              </div>
+            </div>
+            <div id="telegramLog" class="master-telegram-log" aria-label="Telegram notification log"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="exchangePanel" class="panel exchange-panel" aria-label="Local exchange API execution" hidden>
+        <div class="panel-heading">
+          <div>
+            <h2>Exchange API Execution</h2>
+            <p class="panel-subtitle">Local only. BloFin public telemetry is active; private execution remains disabled.</p>
+          </div>
+          <span id="exchangeStatus" class="count-badge">Disabled</span>
+        </div>
+        <div class="exchange-state">
+          <span>BloFin integration status</span>
+          <b>Public market data only</b>
+          <small>Signals and Telegram alerts continue normally. No exchange order, manual trade, wallet, or credential request can be submitted.</small>
+        </div>
+        <div class="exchange-layout" hidden aria-hidden="true">
+          <div class="exchange-controls">
+            <label class="check exchange-wide">
+              <input id="exchangeEnabled" type="checkbox">
+              <span>Arm exchange execution</span>
+            </label>
+            <div class="readonly-control exchange-wide">10x leverage | cap: max $1M notional or 10 BTC</div>
+            <div class="exchange-venue-grid exchange-wide" aria-label="Exchange API venue">
+              <article class="exchange-venue-card exchange-wide">
+                <label class="check exchange-venue-head">
+                  <input id="exchangeBitmartEnabled" type="checkbox">
+                  <span>BitMart</span>
+                </label>
+                <label>
+                  <span>Wallet balance estimate / Live API auto-read</span>
+                  <input id="exchangeBitmartBalance" type="number" min="0" step="0.01" inputmode="decimal" placeholder="500.00">
+                </label>
+                <label>
+                  <span>Mode</span>
+                  <select id="exchangeBitmartMode">
+                    <option value="demo" selected>Demo / dry run</option>
+                    <option value="live">Live API</option>
+                  </select>
+                </label>
+                <label>
+                  <span>API key</span>
+                  <input id="exchangeBitmartApiKey" type="password" autocomplete="off" placeholder="Local only">
+                </label>
+                <label>
+                  <span>API secret</span>
+                  <input id="exchangeBitmartApiSecret" type="password" autocomplete="off" placeholder="Required for live API">
+                </label>
+                <label>
+                  <span>Memo</span>
+                  <input id="exchangeBitmartPassphrase" type="password" autocomplete="off" placeholder="Required by BitMart">
+                </label>
+                <div class="readonly-control exchange-wide">BitMart BTCUSDT perpetual | hedge mode | limit entry | preset SL | limit TP after fill.</div>
+              </article>
+              <article class="exchange-venue-card exchange-wide">
+                <label class="exchange-wide">
+                  <span>Manual BitMart side</span>
+                  <select id="manualExchangeSide">
+                    <option value="long">Long</option>
+                    <option value="short">Short</option>
+                  </select>
+                </label>
+                <label class="exchange-wide">
+                  <span>Manual Coinbase entry price</span>
+                  <input id="manualExchangeEntry" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Example: 59400.23">
+                </label>
+                <div class="exchange-actions exchange-wide">
+                  <button type="button" class="ghost" id="manualExchangePreviewButton">Preview manual</button>
+                  <button type="button" class="ghost" id="manualExchangeSendButton">Send manual trade</button>
+                  <button type="button" class="ghost" id="manualExchangeClearButton">Clear manual lock</button>
+                </div>
+                <div id="manualExchangeStatus" class="readonly-control exchange-wide">Manual trades use the current strategy TP, ATR stop, 10x leverage, and 90% balance usage.</div>
+              </article>
+            </div>
+            <label class="check">
+              <input id="exchangeDryRun" type="checkbox" checked>
+              <span>Dry run first</span>
+            </label>
+            <label class="check">
+              <input id="exchangeRemember" type="checkbox">
+              <span>Remember non-secret settings</span>
+            </label>
+            <label class="check">
+              <input id="exchangeRememberSecrets" type="checkbox">
+              <span>Encrypt API keys for this Windows user</span>
+            </label>
+            <div class="exchange-state exchange-wide">
+              <span>Local API bridge</span>
+              <b id="exchangeBridgeStatus">Not connected</b>
+              <small id="exchangeBridgeDetail">Open this page with Start Masterizing Bot Local.bat so API execution stays on your machine.</small>
+            </div>
+            <div class="exchange-actions exchange-wide">
+              <button type="button" class="ghost" id="exchangeTestButton">Test bridge</button>
+              <button type="button" class="ghost" id="exchangeSendButton">Send ticket</button>
+              <button type="button" class="ghost" id="exchangeCopyButton">Copy ticket</button>
+            </div>
+          </div>
+          <div class="exchange-preview-panel">
+            <div id="exchangePreview" class="exchange-ticket neutral">
+              <span class="telegram-signal-dot neutral"></span>
+              <div>
+                <strong>Waiting for live signal</strong>
+                <p>Load the chart to create the exchange order ticket.</p>
+              </div>
+            </div>
+            <div id="exchangeSizing" class="exchange-sizing-grid" aria-label="Exchange sizing details"></div>
+            <div id="exchangeLog" class="exchange-log" aria-label="Exchange execution log"></div>
+          </div>
+        </div>
+      </section>
+      </section>
+
+      <section class="metrics-grid master-metrics" aria-label="Masterizing summary">
+        <div class="metric">
+          <span>Last price</span>
+          <strong id="lastPriceValue">--</strong>
+        </div>
+        <div class="metric">
+          <span>Trend</span>
+          <strong id="trendValue">--</strong>
+        </div>
+        <div class="metric">
+          <span>Exhaustion</span>
+          <div id="exhaustionValue" class="score-wheel-wrap">--</div>
+        </div>
+        <div class="metric">
+          <span>Master score</span>
+          <div id="masterScoreValue" class="score-wheel-wrap">--</div>
+        </div>
+        <div class="metric">
+          <span>Backtest winrate</span>
+          <strong id="winrateValue">--</strong>
+        </div>
+        <div class="metric floor-market-metric">
+          <span>BloFin futures</span>
+          <strong id="bitmartPriceValue">--</strong>
+          <small id="bitmartChangeValue">Public feed waiting</small>
+        </div>
+        <div class="metric floor-market-metric">
+          <span>Funding (8h)</span>
+          <strong id="bitmartFundingValue">--</strong>
+          <small id="bitmartFundingNote">BloFin BTC-USDT</small>
+        </div>
+        <div class="metric floor-market-metric">
+          <span>Open interest</span>
+          <strong id="bitmartOpenInterestValue">--</strong>
+          <small id="bitmartOpenInterestNote">Public futures data</small>
+        </div>
+      </section>
+
+      <div class="floor-main-stack">
+      <section class="visual-grid bot-visual-grid" aria-label="Masterizing chart and status">
+        <div class="panel visual-panel bot-chart-panel">
+          <div class="panel-heading">
+            <div class="floor-chart-title">
+              <h2>BTC-USD <span>Coinbase</span></h2>
+              <div class="floor-timeframe-tabs" aria-label="Chart context">
+                <span class="active">1m</span>
+                <span>15m context</span>
+                <span>4h bias</span>
+              </div>
+            </div>
+            <div class="chart-badges">
+              <span class="count-badge">Price + Volume + RSI</span>
+              <span class="count-badge" id="chartCandleCount">0 candles</span>
+            </div>
+          </div>
+          <div id="botChart" class="bot-chart master-chart"></div>
+        </div>
+
+        <div class="bot-side-panels">
+          <div class="panel info-card">
+            <div class="panel-heading">
+              <h2>Current Setup</h2>
+            </div>
+            <div id="currentSignal" class="signal-status neutral"></div>
+          </div>
+          <div class="panel info-card">
+            <div class="panel-heading">
+              <h2>Last Trade</h2>
+            </div>
+            <div id="lastTrade" class="signal-status neutral"></div>
+          </div>
+
+          <div class="panel info-card floor-execution-policy">
+            <div class="panel-heading">
+              <h2>Execution Policy</h2>
+              <span id="venueTelemetryStatus" class="floor-live-dot">Waiting</span>
+            </div>
+            <dl class="floor-diagnostic-list">
+              <div><dt>Venue</dt><dd>BloFin BTC-USDT</dd></div>
+              <div><dt>Private API</dt><dd class="value-negative">Disabled</dd></div>
+              <div><dt>Order routing</dt><dd>Not connected</dd></div>
+              <div><dt>Public data</dt><dd>Read-only</dd></div>
+              <div><dt>Trading fees</dt><dd>0.02% / 0.06% regular</dd></div>
+              <div><dt>Signal lock</dt><dd class="positive">Idempotent</dd></div>
+              <div><dt>Public feed</dt><dd id="venueFeedValue">Waiting</dd></div>
+              <div><dt>Premium</dt><dd id="venuePremiumValue">--</dd></div>
+              <div><dt>Funding</dt><dd id="venueFundingValue">--</dd></div>
+              <div><dt>Last sync</dt><dd id="venueSyncValue">--</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel floor-market-intelligence" aria-label="Market regime and liquidity diagnostics">
+        <div class="panel-heading floor-intelligence-heading">
+          <div>
+            <p class="eyebrow">Read-only diagnostics</p>
+            <h2>Market Regime &amp; Liquidity</h2>
+          </div>
+          <div class="floor-regime-label">
+            <span id="marketRegimeTone" class="floor-regime-dot neutral"></span>
+            <strong id="marketRegimeValue">Waiting for candles</strong>
+          </div>
+        </div>
+        <div class="floor-intelligence-grid">
+          <div class="floor-regime-bars" aria-label="Derived market scores">
+            <div class="floor-score-row"><span>Trend strength</span><i><b id="trendStrengthBar"></b></i><strong id="trendStrengthValue">--</strong></div>
+            <div class="floor-score-row"><span>Volatility</span><i><b id="volatilityBar"></b></i><strong id="volatilityValue">--</strong></div>
+            <div class="floor-score-row"><span>Momentum</span><i><b id="momentumBar"></b></i><strong id="momentumValue">--</strong></div>
+            <div class="floor-score-row"><span>Exhaustion</span><i><b id="exhaustionBar"></b></i><strong id="exhaustionScoreValue">--</strong></div>
+          </div>
+          <dl class="floor-market-facts">
+            <div><dt>Coinbase / BloFin premium</dt><dd id="marketPremiumValue">--</dd></div>
+            <div><dt>Futures spread</dt><dd id="marketSpreadValue">--</dd></div>
+            <div><dt>Order-book imbalance</dt><dd id="marketImbalanceValue">--</dd></div>
+            <div><dt>24h futures turnover</dt><dd id="marketTurnoverValue">--</dd></div>
+          </dl>
+          <div class="floor-regime-summary">
+            <span>Context assessment</span>
+            <strong id="marketRegimeSummary">Load live data to calculate the current regime.</strong>
+            <small>Informational only. These readings do not modify the production strategy or execution decisions.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="floor-performance-strip" aria-label="Rolling performance diagnostics">
+        <div><span>10x compounded</span><strong id="rollingCompoundValue">--</strong><small id="rollingCompoundNote">Selected history</small></div>
+        <div><span>Strategy PnL (24h)</span><strong id="rollingReturn24hValue">--</strong><small id="rollingTrades24hValue">-- trades</small></div>
+        <div><span>Win rate (7d)</span><strong id="rollingWinrate7dValue">--</strong><small id="rollingRecord7dValue">--</small></div>
+        <div><span>Max drawdown (7d)</span><strong id="rollingDrawdown7dValue">--</strong><small>10x replay</small></div>
+        <div><span>Avg trade (7d)</span><strong id="rollingAverage7dValue">--</strong><small>Raw return</small></div>
+        <div><span>Profit factor (7d)</span><strong id="rollingProfitFactor7dValue">--</strong><small>Gross win / loss</small></div>
+        <div><span>Guarded signals</span><strong id="rollingGuardedValue">--</strong><small>Selected history</small></div>
+        <div><span>Dashboard uptime</span><strong id="dashboardUptimeValue">0m</strong><small id="dashboardUptimeNote">Monitoring session</small></div>
+      </section>
+
+      <section class="metrics-grid master-summary-grid" aria-label="Backtest summary">
+        <div class="metric">
+          <span>Trades</span>
+          <strong id="tradesValue">--</strong>
+        </div>
+        <div class="metric bullish">
+          <span>Wins</span>
+          <strong id="winsValue">--</strong>
+        </div>
+        <div class="metric bearish">
+          <span>Losses</span>
+          <strong id="lossesValue">--</strong>
+        </div>
+        <div class="metric">
+          <span>Guarded signals</span>
+          <strong id="exhaustionEntriesValue">--</strong>
+        </div>
+        <div class="metric">
+          <span>Total return</span>
+          <strong id="totalReturnValue">--</strong>
+        </div>
+        <div class="metric">
+          <span>10x Leverage return</span>
+          <strong id="leveragedReturnValue">--</strong>
+        </div>
+      </section>
+
+      <section class="panel compound-section" aria-label="Compounded leverage scenarios">
+        <div class="panel-heading">
+          <h2>10x Compounded Balance Result</h2>
+          <span class="count-badge">$1,000 start | cap greater of $1M / 10 BTC</span>
+        </div>
+        <div id="compoundPanel" class="compound-panel"></div>
+      </section>
+      </div>
+
+      <section class="master-detail-grid" aria-label="Masterizing performance details">
+        <div class="panel insight-panel">
+          <div class="panel-heading">
+            <h2>Performance Breakdown</h2>
+            <span class="count-badge">By exit</span>
+          </div>
+          <div id="breakdownPanel" class="breakdown-panel"></div>
+        </div>
+        <div class="panel insight-panel">
+          <div class="panel-heading">
+            <h2>Session Performance</h2>
+            <span class="count-badge">Entry time NY</span>
+          </div>
+          <div id="sessionPanel" class="session-panel"></div>
+        </div>
+      </section>
+
+      <section class="floor-activity-grid" aria-label="Trading activity">
+        <section class="panel table-panel floor-trades-panel">
+          <div class="panel-heading">
+          <div>
+            <h2>Recent Masterizing Trades</h2>
+            <span id="tradeHistoryStatus" class="count-badge">Loading trade history</span>
+          </div>
+            <div class="legend">
+            <span class="dot bull"></span> <span>TP</span>
+            <span class="dot bear"></span> <span>SL</span>
+            <span class="dot flat"></span> <span>BE / Guard / Open</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Side</th>
+                <th>Logic</th>
+                <th>Entry</th>
+                <th>Entry time</th>
+                <th>Exit</th>
+                <th>Exit time</th>
+                <th>Result</th>
+                <th>Return</th>
+                <th>Balance</th>
+                <th>Bars</th>
+              </tr>
+            </thead>
+            <tbody id="tradesBody"></tbody>
+          </table>
+        </div>
+        <div id="tradesPagination" class="trade-pagination" aria-label="Masterizing trade pages"></div>
+      </section>
+
+      <section id="apiTradeHistoryPanel" class="panel table-panel" hidden>
+        <div class="panel-heading">
+          <h2>API Trade History</h2>
+          <span id="apiTradesStatus" class="count-badge">Local execution ledger</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Side</th>
+                <th>Balance</th>
+                <th>Order value</th>
+                <th>Entry</th>
+                <th>Logic</th>
+                <th>Entry time</th>
+                <th>Exit</th>
+                <th>Exit time</th>
+                <th>P/L</th>
+                <th>Exchange</th>
+              </tr>
+            </thead>
+            <tbody id="apiTradesBody"></tbody>
+          </table>
+        </div>
+      </section>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          Experimental browser replica using public Coinbase candles. Live exchange execution is local only,
+          opt-in, and is not financial advice.
+        </p>
+      </footer>
+    </main>
+
+    <script src="../assets/local-only-nav.js?v=20260519-2"></script>
+    <script src="../assets/bot1-engine.js?v=20260719-7"></script>
+    <script src="../Exhaustion/engine.js?v=20260719-7"></script>
+    <script src="engine.js?v=20260903-rsihealth10-risk25"></script>
+    <script src="candle-cache.js?v=20261001-1"></script>
+    <script src="app.js?v=20261001-cache1"></script>
+    <script src="telemetry.js?v=20260903-blofin1"></script>
+    <script src="../assets/site-language.js?v=20260812-1"></script>
+  </body>
+</html>

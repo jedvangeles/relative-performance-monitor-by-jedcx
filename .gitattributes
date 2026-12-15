@@ -1,2 +1,7 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.woff2 binary
+/public/data/**/*.json -diff
+/public/HistoricalEvents/history-seed-*.json -diff
+/public/HistoricalEvents/data.js -diff

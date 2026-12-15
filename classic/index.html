@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relative Market Monitor</title>
+    <link rel="stylesheet" href="/classic/style.css" />
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <link rel="icon" href="/assets/jedcx-logo.png" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+  <body class="classic">
+    <header>
+      <small>BTC-RELATIVE MARKET RESEARCH</small>
+      <h1>Relative Market Monitor</h1>
+      <div class="creator-signature">
+        <span>
+          by
+          <strong>jedcx</strong>
+        </span>
+        <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+        <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+          more on
+          <span aria-hidden="true">→</span>
+          <span class="jx-url">kasbu.bio/jedcx</span>
+        </a>
+      </div>
+      <p>Independent local market analytics</p>
+      <a href="/" style="color: #5de1ad">Open full dashboard</a>
+      <nav id="nav"></nav>
+
+      <button id="run" class="jx-refresh" type="button">
+        <span class="jx-ready">Refresh data</span>
+        <span class="jx-busy">Loading data…</span>
+      </button>
+    </header>
+
+    <main>
+      <div class="top">
+        <h2 id="title"></h2>
+        <span id="status" role="status">Ready</span>
+      </div>
+      <div id="controls" class="panel controls"></div>
+      <div id="metrics" class="metrics"></div>
+      <div id="output"></div>
+      <p class="muted">
+        Research only. Signals are independently implemented and are not verified against the original tool.
+      </p>
+    </main>
+    <script src="/classic/app.js"></script>
+  </body>
+</html>

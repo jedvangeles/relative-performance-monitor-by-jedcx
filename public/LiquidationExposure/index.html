@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liquidation Exposure</title>
+    <meta name="description" content="Liquidation Exposure · Local market research by jedcx" />
+    <meta name="theme-color" content="#101514" />
+
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20260921-1" />
+    <link rel="stylesheet" href="/assets/local.css" />
+    <script defer src="/assets/local.js"></script>
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main id="liquidationExposureApp" class="app-shell liquidation-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow">Verified Hyperliquid whale risk</p>
+          <div class="jx-title">
+            <h1>Liquidation Exposure</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+          <p class="tool-description">Tracks current 30+ BTC liquidation prices within 10% above or below the live Hyperliquid BTC mark.</p>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+            <label class="language-control site-language-control">
+              <span>Language</span>
+              <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="jx-status" role="status">
+            <p id="lastUpdatedValue" class="last-updated">Last verified --</p>
+            <div class="status-pill" id="statusPill" aria-live="polite">Loading live scan</div>
+          </div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a href="../" title="Relative Performance">Relative Performance</a>
+          <a href="../Exhaustion/" title="Exhaustion">Exhaustion</a>
+          <a href="../Liquidity/" title="Liquidity">Liquidity</a>
+          <a class="active" href="./" aria-current="page" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a href="../Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../PremiumIndex/" title="Premium Index">Premium Index</a>
+          <a href="../Bot1/" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a href="../MasterizingBot/" title="Masterizing Bot">Masterizing Bot</a>
+          <a href="../HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
+          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="refreshButton" class="jx-refresh" type="button">
+          <span class="jx-ready">Refresh live data</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <section class="panel liquidation-hero" aria-labelledby="liquidationOverviewTitle">
+        <div>
+          <p class="section-kicker">Live discovery + official verification</p>
+          <h2 id="liquidationOverviewTitle">The wallet list is rebuilt on every scan</h2>
+          <p>Hyperbot scans long and short BTC wallets separately for broader coverage. Every displayed position is then re-read from Hyperliquid’s official <code>clearinghouseState</code> endpoint before it passes the 30 BTC and dynamic ±10% price-window filters.</p>
+        </div>
+        <div class="scan-controls" aria-label="Liquidation scan settings">
+          <div><span>Minimum position</span><strong>30 BTC</strong></div>
+          <div><span>Price window</span><strong>±10%</strong></div>
+          <div><span>Automatic refresh</span><strong>Every 5 minutes</strong></div>
+
+          <small id="nextRefreshValue">Next refresh calculating…</small>
+        </div>
+        <p id="scanError" class="scan-error" role="alert" hidden></p>
+      </section>
+
+      <section class="metric-grid" aria-label="Liquidation exposure summary">
+        <article class="panel metric-card">
+          <span>Hyperliquid BTC mark</span>
+          <strong id="btcPriceValue">--</strong>
+          <small id="priceSourceValue">Official allMids</small>
+        </article>
+        <article class="panel metric-card">
+          <span>10% scan range</span>
+          <strong id="scanRangeValue">--</strong>
+          <small>Moves with the official BTC mark</small>
+        </article>
+        <article class="panel metric-card">
+          <span>Verified positions</span>
+          <strong id="verifiedCountValue">--</strong>
+          <small id="discoveryCountValue">Current discovery universe</small>
+        </article>
+        <article class="panel metric-card">
+          <span>Closest liquidation</span>
+          <strong id="closestValue">--</strong>
+          <small id="closestWalletValue">Waiting for current positions</small>
+        </article>
+      </section>
+
+      <section class="liquidation-overview-grid">
+        <article class="panel bias-panel" aria-labelledby="biasTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Within $1,000</p>
+              <h2 id="biasTitle">Liquidation Bias</h2>
+            </div>
+            <span id="biasLabel" class="bias-label neutral">Balanced</span>
+          </div>
+          <p class="bias-explainer">Compares visible forced-buying exposure from shorts above price with forced-selling exposure from longs below price. It is pressure context, not a price prediction.</p>
+          <div class="bias-bar" role="img" aria-label="Short versus long liquidation exposure">
+            <span id="shortBiasBar" class="short-bias" style="width:50%"></span>
+            <span id="longBiasBar" class="long-bias" style="width:50%"></span>
+          </div>
+          <div class="bias-values">
+            <div><span>Shorts vulnerable above</span><strong id="shortBiasValue">-- BTC</strong></div>
+            <div><span>Longs vulnerable below</span><strong id="longBiasValue">-- BTC</strong></div>
+          </div>
+        </article>
+
+        <article class="panel exposure-panel" aria-labelledby="exposureTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Cumulative BTC at risk</p>
+              <h2 id="exposureTitle">Exposure by distance</h2>
+            </div>
+          </div>
+          <div class="table-wrap compact-table-wrap">
+            <table>
+              <thead><tr><th>Distance</th><th>Shorts above</th><th>Longs below</th></tr></thead>
+              <tbody id="exposureBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel ladder-panel" aria-labelledby="ladderTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Actual verified levels</p>
+            <h2 id="ladderTitle">BTC liquidation ladder</h2>
+          </div>
+          <span class="count-badge" id="ladderCount">0 levels</span>
+        </div>
+        <div id="liquidationLadder" class="liquidation-ladder" aria-live="polite"></div>
+      </section>
+
+      <section class="panel position-panel" aria-labelledby="positionTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Hyperliquid source of truth</p>
+            <h2 id="positionTitle">Verified whale positions</h2>
+          </div>
+          <span id="positionCount" class="count-badge">0 positions</span>
+        </div>
+        <p class="table-note">Sorted by distance to liquidation, then position size. Wallet links open the corresponding Hyperbot trader page.</p>
+        <div class="table-wrap position-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Risk</th><th>Side</th><th>Wallet</th><th>BTC</th><th>Value</th><th>Lev.</th><th>Entry</th><th>Liquidation</th><th>Distance</th><th>uPnL</th><th>Verified</th></tr>
+            </thead>
+            <tbody id="positionBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty-state" hidden>No verified 30+ BTC positions currently have a liquidation price inside the live ±10% window.</div>
+      </section>
+
+      <section class="panel source-panel">
+        <strong>Data path</strong>
+        <span>Hyperbot long + short discovery → official Hyperliquid verification → current 30 BTC / ±10% price-window filter.</span>
+        <span id="scanAuditValue">Waiting for the first verified scan.</span>
+      </section>
+    </main>
+    <script src="engine.js?v=20260818-1"></script>
+    <script src="direct-service.js?v=20261014-discovery1"></script>
+    <script src="app.js?v=20261014-discovery1"></script>
+    <script src="../assets/local-only-nav.js?v=20260519-2"></script>
+    <script src="../assets/site-language.js?v=20260821-1"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/assets/local-time.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proximity Level</title>
+    <meta name="description" content="Proximity Level · Local market research by jedcx" />
+    <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261008-1" />
+    <script defer src="engine.js?v=20261008-1"></script>
+    <script defer src="app.js?v=20261008-1"></script>
+    <link rel="stylesheet" href="/assets/local.css" />
+    <script defer src="/assets/local.js"></script>
+    <link rel="stylesheet" href="/assets/jedcx.css" />
+    <script defer src="/assets/sky.js"></script>
+  </head>
+
+  <body>
+    <main class="app-shell proximity-shell">
+
+      <header class="jx-header">
+        <div class="jx-intro">
+          <p class="eyebrow">Coinbase spot / BTC &amp; ETH</p>
+
+          <div class="jx-title">
+            <h1>Proximity Level</h1>
+            <div class="creator-signature">
+              <span>
+                by
+                <strong>jedcx</strong>
+              </span>
+              <img width="43" height="43" src="/assets/jedcx-logo.png" alt="" />
+              <a class="jx-profile" href="https://kasbu.bio/jedcx" target="_blank" rel="noopener noreferrer">
+                more on
+                <span aria-hidden="true">→</span>
+                <span class="jx-url">kasbu.bio/jedcx</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="jx-side">
+          <div class="jx-prefs">
+            <button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"></button>
+          </div>
+
+          <div class="jx-status" role="status"><span class="feed-tag">Research / not a trade signal</span></div>
+        </div>
+
+
+
+        <nav class="site-nav" aria-label="Tool navigation">
+          <a href="../" title="Relative Performance">Relative Performance</a>
+          <a href="../Exhaustion/" title="Exhaustion">Exhaustion</a>
+          <a href="../Liquidity/" title="Liquidity">Liquidity</a>
+          <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
+          <a href="../Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../PremiumIndex/" title="Premium Index">Premium Index</a>
+          <a href="../Bot1/" title="Beta Scalping Bot">Beta Scalping Bot</a>
+          <a href="../MasterizingBot/" title="Masterizing Bot">Masterizing Bot</a>
+          <a href="../HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
+          <a href="./" class="active" aria-current="page" title="Proximity Level">Proximity Level</a>
+        </nav>
+
+        <button id="load" class="jx-refresh" type="submit" form="controls">
+          <span class="jx-ready">Refresh levels</span>
+          <span class="jx-busy">Loading data…</span>
+        </button>
+      </header>
+
+
+      <form id="controls" class="controls">
+    <label>Asset<select id="asset"><option value="BTC-USD">Bitcoin / USD</option><option value="ETH-USD">Ethereum / USD</option></select></label>
+    <label>Structural history<select id="history"><option value="7">1 week</option><option value="14">2 weeks</option><option value="21">3 weeks</option><option value="28" selected>4 weeks</option><option value="90">3 months</option></select></label>
+    <label>Planning horizon<select id="horizon"><option value="24">24 hours</option><option value="48">48 hours</option><option value="168">1 week</option></select></label>
+    <label>Scalp target / USD<input id="scalp" type="number" min="0.01" max="100000" step="0.01" value="200" required></label>
+    <label>Major target / USD<input id="major" type="number" min="0.01" max="100000" step="0.01" value="500" required></label>
+    <div class="load-controls"><label class="check"><input id="auto" type="checkbox">Auto / 5 minutes</label></div>
+  </form>
+  <p id="status" class="status" role="status">Loading levels…</p>
+  <section class="metrics" aria-label="Market snapshot"><div><span>Coinbase spot</span><strong id="spot">--</strong></div><div><span>Hourly ATR / 24 bars</span><strong id="atr">--</strong></div><div><span>24h closed-price change</span><strong id="trend">--</strong></div><div><span>Last successful load</span><strong id="updated">--</strong></div></section>
+  <section class="workspace" aria-label="Reaction zones">
+    <div class="section-head"><h2>Level map</h2><label class="inline-label">Chart window<select id="chartWindow"><option value="24">24h</option><option value="48" selected>48h</option><option value="168">1 week</option><option value="672">4 weeks</option><option value="2160">3 months</option></select></label></div>
+    <div class="legend" id="types" aria-label="Zone visibility"><button type="button" data-type="scalp" aria-pressed="true"><span class="swatch scalp"></span>Scalp zones</button><button type="button" data-type="major" aria-pressed="true"><span class="swatch major"></span>Major bounce areas</button></div>
+    <div class="legend sources" id="sources" aria-label="Level sources">
+      <button type="button" data-source="swing" aria-pressed="true">Confirmed swings</button><button type="button" data-source="period" aria-pressed="true">Daily / weekly extremes</button><button type="button" data-source="vwap" aria-pressed="true">Anchored VWAP</button><button type="button" data-source="profile" aria-pressed="true">Volume profile proxy</button><button type="button" data-source="ma" aria-pressed="true">15m moving averages</button><button type="button" data-source="fib" aria-pressed="true">Fibonacci</button><button type="button" data-source="book" aria-pressed="true">Order book</button><button type="button" data-source="round" aria-pressed="true">Round levels</button><span class="unavailable" title="Coinbase spot data does not expose liquidation prices or hidden stop orders.">Liquidations / hidden stops: unavailable</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Coinbase price candles and selected reaction zones"></canvas><div id="chartTip" hidden></div><p id="chartEmpty">Load Coinbase data to view levels.</p></div>
+    <div class="chart-footer"><span id="chartCaption">Completed candles only</span><span>Confluence score, not a probability</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Zone / USD</th><th>Side</th><th>Class</th><th>Distance</th><th>Confluence / 100</th><th>Reaction target</th><th>State</th></tr></thead><tbody id="zones"><tr><td colspan="7">No levels loaded.</td></tr></tbody></table></div>
+  </section>
+  <section class="zone-detail" aria-labelledby="detailHeading"><div class="section-head"><h2 id="detailHeading">Selected zone</h2><span id="detailType"></span></div><div id="detail"><p class="muted">No zone selected.</p></div></section>
+  <details class="method"><summary>Data quality &amp; methodology</summary><p id="quality">No source snapshot.</p><div class="method-grid">
+    <div><h3>What the levels mean</h3><p>Scalp and major labels describe structural confluence, not guaranteed reactions or trend reversals. The planning horizon broadens the search distance; it does not predict a touch time. Targets are user-selected distances, not expected returns. Support and resistance are assigned relative to the current quote.</p><p>The score rewards independent source families, confirmed structure and proximity. It is a heuristic, not a calibrated probability of a touch or a bounce. A major area needs higher-timeframe structure plus additional confluence.</p></div>
+    <div><h3>Sources &amp; limits</h3><p>Swing points require three completed candles on each side. Daily and weekly extremes use complete UTC periods. Moving averages are simple averages of 20, 50 and 200 completed 15-minute closes. Fibonacci uses the latest opposing confirmed 6-hour swings; VWAP uses typical price and candle volume from a confirmed swing anchor.</p><p>The volume profile assigns each hourly candle's volume to its typical-price bin. It is not actual traded volume at each price. Order-book concentrations are visible aggregated resting orders, can be canceled, and do not identify whales, hidden stops or futures liquidations.</p></div>
+    <div><h3>Historical reactions</h3><p>Touch outcomes describe a confirmed structural anchor, not the full present-day zone. They reuse today's zone width, ATR-based stop and chosen target retrospectively. Samples are not an out-of-sample backtest or a forecast. The observation window is 24 hours; touches do not overlap. Touch-bar favorable moves are not credited. Ambiguous bars and incomplete or gapped paths are excluded.</p><p>Two completed 15-minute closes beyond the displayed invalidation price are a structural warning, not an execution instruction. Zones are recalculated on each refresh and may move or disappear. Fees, spread and slippage are not modeled.</p></div>
+  </div><p><a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles" target="_blank" rel="noopener noreferrer">Coinbase candle reference</a> / <a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-book" target="_blank" rel="noopener noreferrer">Coinbase order-book reference</a></p></details>
+</main></body></html>

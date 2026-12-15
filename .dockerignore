@@ -1,0 +1,9 @@
+*
+!package.json
+!server.js
+!lib/
+!public/
+!classic/
+!lib/**
+!public/**
+!classic/**
