@@ -17,9 +17,13 @@ async def checks():
    return data
   async def ready(selector):
    await p.locator(selector+':enabled').wait_for(timeout=155000)
+  await p.emulate_media(reduced_motion='no-preference')
   await p.goto(base)
-  await p.click('#motion')
-  assert await p.get_attribute('#motion','aria-pressed')=='false'
+  assert await p.locator('#motion').count() == 0
+  assert await p.evaluate('''() => {
+    const layers = document.querySelector('#sky').getAnimations({ subtree: true });
+    return layers.length === 3 && layers.every(layer => layer.playState === 'running');
+  }''')
   if 'classic' not in sys.argv:
    for label in ['scalp','intraday','swing']:
     await p.click('[data-preset='+label+']')

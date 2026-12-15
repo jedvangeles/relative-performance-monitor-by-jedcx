@@ -43,7 +43,7 @@ You can skip npm install. The app uses Node's built-in modules. You need interne
 4. Check how many tokens were tracked, filtered or skipped. Open an alert to see what changed. A token can beat BTC even if both fell, as long as it fell less.
 5. Open another page from the menu. Each page starts with its defaults or the settings it remembers. **Auto refresh** controls repeat scans. Turning it off still lets the first scan run.
 
-Header times follow your browser’s time zone. The UTC offset next to each time accounts for daylight saving on that date. If your device changes time zones, reload the page to update existing timestamps. On a phone, the page title fits on one line. The profile link beside the logo opens a new tab. The pause button stops the moving background. Some wide tables scroll sideways inside their panels.
+Header times follow your browser’s time zone. The UTC offset next to each time accounts for daylight saving on that date. If your device changes time zones, reload the page to update existing timestamps. On a phone, the page title fits on one line. The profile link beside the logo opens a new tab. The background starts automatically and pauses when you hide the tab or enable reduced motion on your device. Some wide tables scroll sideways inside their panels.
 
 ## Main pages
 

@@ -1,5 +1,8 @@
 # Version 6.0 · 15 December 2026
 
+- Facebook shares of the Railway homepage use a dashboard screenshot.
+- The background now plays automatically on all pages. Removed the play and pause button.
+- Added a white Navigation Page Selection heading between the update notice and page buttons on all 16 pages.
 - Added Railway support to the GitHub copy, including a Node 24 Dockerfile, an automatic health check and browser storage for hosted event checkpoints.
 - Browser tabs show only the current page name. Both packages extract into `relative-performance-monitor v6 (by jedcx)`.
 - Header times for scans, verified results and candle closes follow the visitor’s browser. A UTC offset makes the time zone clear.

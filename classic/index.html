@@ -28,7 +28,9 @@
       </div>
       <p>Independent local market analytics</p>
       <a href="/" style="color: #5de1ad">Open full dashboard</a>
-      <nav id="nav"></nav>
+      <span id="status" role="status">Ready</span>
+      <h2 class="jx-nav-label" id="jx-page-selection">Navigation Page Selection</h2>
+      <nav id="nav" aria-labelledby="jx-page-selection"></nav>
 
       <button id="run" class="jx-refresh" type="button">
         <span class="jx-ready">Refresh data</span>
@@ -39,7 +41,6 @@
     <main>
       <div class="top">
         <h2 id="title"></h2>
-        <span id="status" role="status">Ready</span>
       </div>
       <div id="controls" class="panel controls"></div>
       <div id="metrics" class="metrics"></div>

@@ -14,7 +14,7 @@ async def run():
    await p.evaluate('document.fonts.ready')
    for w in [1366,390]:
     await p.set_viewport_size({'width':w,'height':900})
-    await p.locator('#motion').click(timeout=30000)
+    assert await p.locator('#motion').count() == 0
     print(name,w,await p.evaluate("""()=>[document.documentElement.scrollWidth,document.querySelectorAll('.jx-header nav a').length,document.querySelector('.creator-signature').innerText,document.querySelector('.creator-signature img').naturalWidth,Array.from(document.querySelectorAll('*')).filter(e=>e.offsetWidth && e.getBoundingClientRect().right>innerWidth+4&&!e.closest('table,svg')).slice(0,5).map(e=>[e.tagName,e.className.toString().slice(0,22),e.offsetWidth])]"""),flush=True)
     await p.screenshot(path=out+'/ui'+str(w)+name+'.png')
   await b.close()

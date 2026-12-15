@@ -21,9 +21,16 @@ CHECK = """() => {
   const label = find('.jx-refresh:enabled .jx-ready, .jx-refresh:disabled .jx-busy');
   const i = rect(find('.creator-signature img')), a = rect(link), b = rect(button);
   const brand = rect(find('.creator-signature strong'));
+  const selection = find('.jx-nav-label'), nav = find('header nav');
+  const notice = find('.jx-status, #status');
+  const size = e => parseFloat(getComputedStyle(e).fontSize);
   const middle = r => (r.left+r.right)/2;
   const oneLine = e => rect(e).height <= (parseFloat(getComputedStyle(e).lineHeight) || 1.35*parseFloat(getComputedStyle(e).fontSize)) + 1;
   return {
+    selection:selection.innerText === 'NAVIGATION PAGE SELECTION' && oneLine(selection) &&
+      getComputedStyle(selection).color === 'rgb(255, 255, 255)' && +getComputedStyle(selection).fontWeight >= 700 &&
+      size(selection) < size(h) && size(selection) > size(find('nav a')) &&
+      rect(notice).bottom <= rect(selection).top && rect(selection).bottom < rect(nav).top,
     title:h.innerText, size:getComputedStyle(h).fontSize,
     oneLine:oneLine(h) && (!title || oneLine(title)),
     fits:rect(h).right <= innerWidth && h.scrollWidth <= h.clientWidth + 1,
@@ -49,12 +56,21 @@ async def run():
                                         viewport={'width':390,'height':844})
         await ctx.route('**/api/**', lambda route: route.fulfill(status=503, json={'error':'Offline test'}))
         await ctx.route(PROFILE, lambda route: route.fulfill(body='Profile link test'))
+        # A saved pause from an older release should no longer stop autoplay.
+        await ctx.add_init_script("localStorage.setItem('jedcx-motion','off')")
         page = await ctx.new_page()
         page.on('pageerror', lambda e: failures.append(str(e)))
         checks = 0
         for route in list(sys.argv[1:]) or PAGES:
             await page.goto(BASE + (route+'/' if route else ''))
             await page.evaluate('document.fonts.ready')
+            assert await page.locator('#motion').count() == 0
+            for preference, state in [('no-preference','running'), ('reduce','paused')]:
+                await page.emulate_media(reduced_motion=preference)
+                await page.wait_for_function("""state => {
+                    const layers = document.querySelector('#sky').getAnimations({subtree:true});
+                    return layers.length === 3 && layers.every(a => a.playState === state);
+                }""", arg=state, timeout=5000)
             heading = '#title' if route.startswith('classic') else 'header h1'
             assert await page.title() == await page.inner_text(heading), route
             if not route:
