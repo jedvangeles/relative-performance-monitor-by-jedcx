@@ -3,6 +3,7 @@
 
   var engine = window.MasterizingBot;
   var storageKey = "masterizing-bot-settings";
+  var historyDefaultMigrationKey = "masterizing-bot-history-default-30-migrated";
   var languageStorageKey = "masterizing-bot-language";
   var telegramSettingsKey = "masterizing-bot-telegram-settings";
   // Version 2 only records completed or server-confirmed deliveries. The old
@@ -418,7 +419,7 @@
     });
 
     elements.historyDays.value = historyOptions.indexOf(selected) === -1
-      ? (historyOptions.indexOf("3") === -1 ? historyOptions[0] : "3")
+      ? (historyOptions.indexOf("30") === -1 ? historyOptions[0] : "30")
       : selected;
   }
 
@@ -824,16 +825,35 @@
 
   function loadSettings() {
     try {
+      var migratedHistoryDefault = localStorage.getItem(historyDefaultMigrationKey) !== "1";
       var payload = JSON.parse(localStorage.getItem(storageKey) || "null");
+
       if (!payload) {
+        if (migratedHistoryDefault) {
+          localStorage.setItem(historyDefaultMigrationKey, "1");
+        }
         return;
       }
-      var fallbackHistory = historyOptions.indexOf("3") === -1 ? historyOptions[0] || fixedOctoberHistoryValue : "3";
+
+      // One-time migration: replace the old 3-day default with 30 days.
+      // Other saved history selections and settings remain unchanged.
+      if (migratedHistoryDefault && String(payload.historyDays) === "3") {
+        payload.historyDays = "30";
+      }
+
+      var fallbackHistory = historyOptions.indexOf("30") === -1
+        ? historyOptions[0] || fixedOctoberHistoryValue
+        : "30";
       elements.historyDays.value = historyOptions.indexOf(String(payload.historyDays)) === -1
         ? fallbackHistory
         : String(payload.historyDays);
       elements.refreshSeconds.value = normalizeRefreshSeconds(payload.refreshSeconds);
       elements.autoRefresh.checked = Boolean(payload.autoRefresh);
+
+      if (migratedHistoryDefault) {
+        localStorage.setItem(historyDefaultMigrationKey, "1");
+        saveSettings();
+      }
     } catch (_error) {
       localStorage.removeItem(storageKey);
     }
