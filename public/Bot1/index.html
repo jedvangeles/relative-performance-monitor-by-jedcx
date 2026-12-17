@@ -4,7 +4,7 @@
     <script src="/assets/local-time.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Beta Scalping Bot</title>
+    <title>Trading Bot</title>
     <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/assets/bot1-styles.css" />
@@ -21,7 +21,7 @@
         <div class="jx-intro">
           <p class="eyebrow" data-i18n="eyebrow">BTC-USD / 1 minute · Local edition</p>
           <div class="jx-title">
-            <h1 data-i18n="title">Beta Scalping Bot</h1>
+            <h1 data-i18n="title">Scalping Trade Bot</h1>
             <div class="creator-signature">
               <span>
                 by
@@ -61,15 +61,15 @@
         <h2 class="jx-nav-label" id="jx-page-selection">Navigation Page Selection</h2>
         <nav class="site-nav" aria-labelledby="jx-page-selection">
           <a href="../" data-i18n="navRelative" title="Relative Performance">Relative Performance</a>
-          <a href="../Exhaustion/" data-i18n="navExhaustion" title="Exhaustion">Exhaustion</a>
+          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
           <a href="../Liquidity/" data-i18n="navLiquidity" title="Liquidity">Liquidity</a>
           <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
-          <a href="../Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
+          <a href="../Exhaustion/" data-i18n="navExhaustion" title="Exhaustion">Exhaustion</a>
           <a href="../PremiumIndex/" title="Premium Index">Premium Index</a>
-          <a class="active" href="./" aria-current="page" data-i18n="navBot1" title="Beta Scalping Bot">Beta Scalping Bot</a>
-          <a href="../MasterizingBot/" title="Masterizing Bot">Masterizing Bot</a>
+          <a class="active nav-trading-bot" href="./" aria-current="page" title="TRADING BOT">TRADING BOT</a>
+          <a class="nav-advanced-bot" href="../MasterizingBot/" title="ADVANCED BOT">ADVANCED BOT</a>
+          <a href="../Correlation/" title="BTC &amp; S&amp;P Correlation">BTC &amp; S&amp;P Correlation</a>
           <a href="../HistoricalEvents/" title="Historical Event Table">Historical Event Table</a>
-          <a href="../ProximityLevel/" title="Proximity Level">Proximity Level</a>
         </nav>
 
         <button id="fetchLiveButton" class="jx-refresh" type="button">
@@ -81,7 +81,7 @@
 
       <section class="panel"><div class="panel-heading"><h2>Market inputs</h2><span class="count-badge">Coinbase BTC-USD</span></div>
 <div class="inputs">
-<label>History days<select id="days"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option selected value="30">30 days</option></select></label>
+<label>History days<select id="days"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">1 year</option></select></label>
 <label>Chart window<select id="window"><option value="120">2 hours</option><option value="360">6 hours</option><option value="1440" selected>24 hours</option><option value="2880">48 hours</option></select></label>
 <label>Refresh seconds<select id="refreshSeconds"><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="300">300 seconds</option></select></label>
 <label class="check"><input id="autoRefresh" type="checkbox">Auto refresh</label></div></section>

@@ -87,12 +87,14 @@
       analysis = engine.analyze(bars, { chartPoints: 2880 });
       const s = analysis.summary,
         t = analysis.backtest.trades.filter(t => t.result !== 'eod'),
-        wins = t.filter(x => x.netPnl > 0).length;
+        wins = t.filter(x => x.netPnl > 0).length,
+        stops = t.filter(x => x.result === 'sl').length,
+        winRateSample = wins + stops;
       put('last', '$' + fmt(s.lastPrice));
       put('trend', s.trend);
       put('rsi', fmt(s.latestRsi));
       put('count', s.rawSignalCount);
-      put('win', t.length ? fmt((wins / t.length) * 100) + '%' : '—');
+      put('win', winRateSample ? fmt((wins / winRateSample) * 100) + '%' : '—');
       const pos = analysis.activeSignal;
       put('position', pos ? pos.side.toUpperCase() : 'No active signal');
       put(
@@ -225,7 +227,17 @@
             t.side +
             ' · ' +
             fmt(t.price) +
-            '</title></circle>';
+            '</title></circle><text x="' +
+            (x(j) + 9) +
+            '" y="' +
+            (y(t.price) + 5) +
+            '" fill="' +
+            (t.side === 'long' ? '#40d38a' : '#ff6f7d') +
+            '" font-size="15" font-weight="700" dominant-baseline="middle" paint-order="stroke" stroke="#07111a" stroke-width="2" stroke-linejoin="round" class="' +
+            (t.side === 'long' ? 'bot-order-label-long' : 'bot-order-label-short') +
+            '">' +
+            (t.side === 'long' ? 'LONG' : 'SHORT') +
+            '</text>';
       }
     s += data
       .map(

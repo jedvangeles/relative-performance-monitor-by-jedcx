@@ -34,6 +34,8 @@ aside {
   fill: #a5b9b3;
   font: 13px system-ui;
 }
+.bot-chart svg text.bot-order-label-long { fill: #40d38a !important; }
+.bot-chart svg text.bot-order-label-short { fill: #ff6f7d !important; }
 .bot-chart svg .axis {
   font-size: 12px;
 }

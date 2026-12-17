@@ -995,3 +995,14 @@ body.classic header #nav { margin-top: 0; }
   body.classic header .jx-nav-label { font-size: 14px; }
   body.classic header #status { text-align: left; }
 }
+
+
+/* Bot navigation links use a fixed orange outline, independent of bot setup/status. */
+body .jx-header .site-nav a.nav-trading-bot,
+body .jx-header .site-nav a.nav-advanced-bot,
+body .jx-header .site-nav a.nav-trading-bot:hover,
+body .jx-header .site-nav a.nav-advanced-bot:hover,
+body .jx-header .site-nav a.nav-trading-bot.active,
+body .jx-header .site-nav a.nav-advanced-bot.active {
+  border: 2px solid #f59e0b !important;
+}

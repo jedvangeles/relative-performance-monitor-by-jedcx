@@ -619,8 +619,12 @@
     var eodWins = trades.filter(function (trade) { return trade.result === "eod" && trade.netPnl > 0; }).length;
     var eodLosses = trades.filter(function (trade) { return trade.result === "eod" && trade.netPnl < 0; }).length;
     var eodFlats = trades.filter(function (trade) { return trade.result === "eod" && trade.netPnl === 0; }).length;
-    var wins = tpCount + beCount + eodWins;
-    var losses = slCount + eodLosses;
+    // Closed win rate uses only profitable net exits and stop losses.
+    // Breakeven exits and end-of-data closures are excluded from this rate.
+    var netWins = trades.filter(function (trade) { return trade.result !== "eod" && trade.netPnl > 0; }).length;
+    var wins = netWins;
+    var losses = slCount;
+    var winRateSample = netWins + slCount;
     var totalNetPnl = trades.reduce(function (sum, trade) { return sum + trade.netPnl; }, 0);
     var avgReturnPct = trades.length
       ? trades.reduce(function (sum, trade) { return sum + trade.returnPct; }, 0) / trades.length
@@ -634,7 +638,7 @@
         count: trades.length,
         wins: wins,
         losses: losses,
-        winratePct: trades.length ? wins / trades.length * 100 : 0,
+        winratePct: winRateSample ? wins / winRateSample * 100 : 0,
         totalNetPnl: totalNetPnl,
         finalEquity: equity,
         maxDrawdown: maxDrawdown,
