@@ -1,8 +1,8 @@
-# BTC/Alts Performance Tool
+# Live BTC/Alts/SPX Performance Dashboard
 
 **Version 6.0** · by [jedcx](https://kasbu.bio/jedcx)
 
-This dashboard runs on Railway or on your computer, an open-source compact all-in-1 detailed dashboard w/ live cryptocurrency data monitoring, alerts, metrics, and trading bot/s using real-time data from Coinbase, CoinMarketCap, CoinGecko, TradingView, ATAS, Kingfisher, Bookmap, ExoCharts, and Hyperliquid Explorer.
+This web-app runs on Railway or on your computer, an open-source compact all-in-1 detailed dashboard w/ live cryptocurrency data monitoring, alerts, metrics, and trading bot/s using real-time data from Coinbase, CoinMarketCap, CoinGecko, TradingView, ATAS, Kingfisher, Bookmap, ExoCharts, and Hyperliquid Explorer.
 
 ✅ Works on desktop & mobile. No installation / exchange account needed. No cookies, no plugins, and latest sessions are saved & stored in your local browser cache (it will not collect any user data). 
 
