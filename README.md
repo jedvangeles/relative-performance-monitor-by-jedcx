@@ -1,8 +1,12 @@
-# BTC/Alts Performance Tool
+# Live BTC/SPX/Alts Performance Dashboard
 
 **Version 6.0** · by [jedcx](https://kasbu.bio/jedcx)
 
-This dashboard runs on Railway or on your computer. You can compare tokens with BTC, check the order book, review past signals and see how prices moved after economic releases. It uses public market data and saved history. The bots simulate trades. They never connect to your trading account or place orders.
+This dashboard runs on Railway or on your computer, an open-source compact all-in-1 detailed dashboard w/ live market data monitoring, alerts, metrics, and trading bot/s using real-time data from Coinbase, CoinMarketCap, CoinGecko, TradingView, ATAS, Kingfisher, Bookmap, ExoCharts, and Hyperliquid Explorer.
+
+Built for research, strategy testing, and performance monitoring. You can adjust parameters and see how different setups perform (without risking actual funds).
+
+✅ Works on desktop & mobile. No installation / exchange account needed. No cookies, no plugins, and latest sessions are saved & stored in your local browser cache (it will not collect any user data).
 
 [Deploy on Railway](#deploy-on-railway) · [Start locally](#start-the-app) · [Main pages](#main-pages) · [Classic pages](#classic-pages) · [CSV files](#csv-files) · [Troubleshooting](#troubleshooting) · [Development history](#development-history)
 
