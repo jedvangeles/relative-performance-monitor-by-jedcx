@@ -18927,7 +18927,7 @@
       summary: [
         summarizeQualityTrades("Failures + BE", failures),
         summarizeQualityTrades("Stop losses", slTrades),
-        summarizeQualityTrades("Break-even exits", beTrades)
+        summarizeQualityTrades("Break-even Exits", beTrades)
       ],
       groups: [
         {

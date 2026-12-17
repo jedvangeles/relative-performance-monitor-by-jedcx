@@ -251,7 +251,7 @@
     es: {
       "BTC-relative rotation monitor": "Monitor de rotación relativa a BTC",
       By: "Por",
-      "Ranks crypto strength against BTC and maps rotation across the market.":
+      "Ranks Alts strength against BTC and maps rotation across the market.":
         "Clasifica la fuerza cripto contra BTC y mapea la rotacion del mercado.",
       Language: "Idioma",
       "Preset Modes": "Modos predefinidos",
@@ -375,7 +375,7 @@
     de: {
       "BTC-relative rotation monitor": "BTC-relativer Rotationsmonitor",
       By: "Von",
-      "Ranks crypto strength against BTC and maps rotation across the market.":
+      "Ranks Alts strength against BTC and maps rotation across the market.":
         "Ordnet Krypto-Starke gegen BTC ein und kartiert Marktrotation.",
       Language: "Sprache",
       "Preset Modes": "Voreinstellungen",
@@ -508,7 +508,7 @@
     presetSwing: "Swing",
     presetNote:
       "Presets adjust timeframe, refresh speed, minimum flip, and Telegram threshold. BTC and USD stay fixed.",
-    relativeDescription: "Ranks crypto strength against BTC and maps rotation across the market.",
+    relativeDescription: "Ranks Alts strength against BTC and maps rotation across the market.",
     signalExplainer: "Signal Explainer",
     signalExplainerNote: "Shows why top coins did or did not qualify for a Telegram-style signal.",
     explainerEmpty: "Fetch live data to see signal reasons.",

@@ -22,7 +22,7 @@
 
       <header class="jx-header">
         <div class="jx-intro">
-          <p class="eyebrow">Coinbase spot / BTC &amp; ETH</p>
+          <p class="eyebrow">Coinbase Spot / BTC &amp; ETH</p>
 
           <div class="jx-title">
             <h1>Proximity Levels</h1>
@@ -38,6 +38,7 @@
                 <span class="jx-url">kasbu.bio/jedcx</span>
               </a>
             </div>
+            <p class="tool-description">Key levels of interest, important areas, and reaction zones</p>
           </div>
         </div>
 
@@ -45,7 +46,6 @@
           <div class="jx-prefs">
           </div>
 
-          <div class="jx-status" role="status"><span class="feed-tag">Research / not a trade signal</span></div>
         </div>
 
 
@@ -80,12 +80,12 @@
     <div class="load-controls"><label class="check"><input id="auto" type="checkbox">Auto / 5 minutes</label></div>
   </form>
   <p id="status" class="status" role="status">Loading levels…</p>
-  <section class="metrics" aria-label="Market snapshot"><div><span>Coinbase spot</span><strong id="spot">--</strong></div><div><span>Hourly ATR / 24 bars</span><strong id="atr">--</strong></div><div><span>24h closed-price change</span><strong id="trend">--</strong></div><div><span>Last successful load</span><strong id="updated">--</strong></div></section>
+  <section class="metrics" aria-label="Market snapshot"><div><span>Coinbase Spot</span><strong id="spot">--</strong></div><div><span>Hourly ATR / 24 bars</span><strong id="atr">--</strong></div><div><span>24h closed-price change</span><strong id="trend">--</strong></div><div><span>Last successful load</span><strong id="updated">--</strong></div></section>
   <section class="workspace" aria-label="Reaction zones">
-    <div class="section-head"><h2>Level Map</h2><label class="inline-label">Chart window<select id="chartWindow"><option value="24">24h</option><option value="48" selected>48h</option><option value="168">1 week</option><option value="672">4 weeks</option><option value="2160">3 months</option></select></label></div>
+    <div class="section-head"><h2>Level Map</h2><label class="inline-label">Chart Window<select id="chartWindow"><option value="24">24h</option><option value="48" selected>48h</option><option value="168">1 week</option><option value="672">4 weeks</option><option value="2160">3 months</option></select></label></div>
     <div class="legend" id="types" aria-label="Zone visibility"><button type="button" data-type="scalp" aria-pressed="true"><span class="swatch scalp"></span>Scalp zones</button><button type="button" data-type="major" aria-pressed="true"><span class="swatch major"></span>Major bounce areas</button></div>
     <div class="legend sources" id="sources" aria-label="Level sources">
-      <button type="button" data-source="swing" aria-pressed="true">Confirmed swings</button><button type="button" data-source="period" aria-pressed="true">Daily / weekly extremes</button><button type="button" data-source="vwap" aria-pressed="true">Anchored VWAP</button><button type="button" data-source="profile" aria-pressed="true">Volume profile proxy</button><button type="button" data-source="ma" aria-pressed="true">15m moving averages</button><button type="button" data-source="fib" aria-pressed="true">Fibonacci</button><button type="button" data-source="book" aria-pressed="true">Order book</button><button type="button" data-source="round" aria-pressed="true">Round levels</button><span class="unavailable" title="Coinbase spot data does not expose liquidation prices or hidden stop orders.">Liquidations / hidden stops: unavailable</span>
+      <button type="button" data-source="swing" aria-pressed="true">Confirmed swings</button><button type="button" data-source="period" aria-pressed="true">Daily / weekly extremes</button><button type="button" data-source="vwap" aria-pressed="true">Anchored VWAP</button><button type="button" data-source="profile" aria-pressed="true">Volume profile proxy</button><button type="button" data-source="ma" aria-pressed="true">15m moving averages</button><button type="button" data-source="fib" aria-pressed="true">Fibonacci</button><button type="button" data-source="book" aria-pressed="true">Order book</button><button type="button" data-source="round" aria-pressed="true">Round levels</button><span class="unavailable" title="Coinbase Spot data does not expose liquidation prices or hidden stop orders.">Liquidations / hidden stops: unavailable</span>
     </div>
     <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Coinbase price candles and selected reaction zones"></canvas><div id="chartTip" hidden></div><p id="chartEmpty">Load Coinbase data to view levels.</p></div>
     <div class="chart-footer"><span id="chartCaption">Completed candles only</span><span>Confluence score, not a probability</span></div>

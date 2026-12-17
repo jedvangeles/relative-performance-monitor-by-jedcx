@@ -70,7 +70,7 @@
       orders: "Orders",
       strength: "Strength",
       disclaimer:
-        "This page shows visible Coinbase spot order-book liquidity only. It is not a futures liquidation map and is not financial advice.",
+        "This page shows visible Coinbase spot order-book liquidity, not futures liquidation map.",
       Fetching: "Fetching",
       "Liquidity loaded": "Liquidity loaded",
       "No liquidity loaded.": "No liquidity loaded.",

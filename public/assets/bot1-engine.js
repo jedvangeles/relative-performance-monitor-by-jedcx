@@ -619,7 +619,7 @@
     var eodWins = trades.filter(function (trade) { return trade.result === "eod" && trade.netPnl > 0; }).length;
     var eodLosses = trades.filter(function (trade) { return trade.result === "eod" && trade.netPnl < 0; }).length;
     var eodFlats = trades.filter(function (trade) { return trade.result === "eod" && trade.netPnl === 0; }).length;
-    // Closed win rate uses only profitable net exits and stop losses.
+    // Closed Win Rate uses only profitable net exits and stop losses.
     // Breakeven exits and end-of-data closures are excluded from this rate.
     var netWins = trades.filter(function (trade) { return trade.result !== "eod" && trade.netPnl > 0; }).length;
     var wins = netWins;

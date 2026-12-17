@@ -110,11 +110,11 @@
           : 'Waiting for a qualifying RSI recovery.'
       );
       $('stats').innerHTML = [
-        ['Closed trades', t.length],
-        ['Net wins', wins],
+        ['Closed Trades', t.length],
+        ['Net Wins', wins],
         ['Targets', t.filter(x => x.result === 'tp').length],
         ['Stops', t.filter(x => x.result === 'sl').length],
-        ['Break-even exits', t.filter(x => x.result === 'be').length],
+        ['Break-even Exits', t.filter(x => x.result === 'be').length],
       ]
         .map(([k, v]) => '<p>' + k + '<b>' + v + '</b></p>')
         .join('');

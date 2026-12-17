@@ -2,7 +2,7 @@
   const foot = document.createElement('div');
   foot.className = 'local-tools';
   foot.innerHTML =
-    '<span>Local edition · Research only</span><a href="/classic/">Classic dashboard</a><button type="button">Export tables CSV</button><span role="status"></span>';
+    '<span>Local Edition | Live Data</span><a href="/classic/">Classic Version</a><button type="button">Export Tables CSV</button><span role="status"></span>';
   document.body.append(foot);
 
 

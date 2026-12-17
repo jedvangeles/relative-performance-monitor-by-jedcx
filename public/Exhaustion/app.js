@@ -97,7 +97,7 @@
       refreshSeconds: "Refresh seconds",
       autoRefresh: "Auto refresh",
       fetchLive: "Load live data",
-      exhaustionScore: "Exhaustion score",
+      exhaustionScore: "Exhaustion Score",
       signal: "Signal",
       assetPrice: "Asset price",
       absorption: "Absorption",
@@ -125,7 +125,7 @@
       low: "Low",
       high: "High",
       disclaimer:
-        "Uses public Coinbase candle data as an OHLCV proxy for exhaustion footprint research. This is not financial advice.",
+        "Uses public Coinbase candle data as an OHLCV proxy for exhaustion footprint research.",
       "No exhaustion": "No exhaustion",
       "Top exhaustion": "Top exhaustion",
       "Bottom exhaustion": "Bottom exhaustion",

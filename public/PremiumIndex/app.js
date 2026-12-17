@@ -283,10 +283,10 @@
   }
 
   async function fetchMexcHistory(startMs, endMs, interval) {
-    var payload = await fetchJson(mexcKlineUrl(startMs, endMs, interval), "MEXC futures candles");
+    var payload = await fetchJson(mexcKlineUrl(startMs, endMs, interval), "MEXC Futures candles");
 
     if (!payload || payload.success === false) {
-      throw new Error("MEXC futures candles returned an error");
+      throw new Error("MEXC Futures candles returned an error");
     }
 
     return normalizeMexcKlines(payload);

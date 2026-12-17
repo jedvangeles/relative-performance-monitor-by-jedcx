@@ -1,4 +1,4 @@
-/* Coinbase spot inputs only. No account credentials or trading endpoints. */
+/* Coinbase Spot inputs only. No account credentials or trading endpoints. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id), E = window.ProximityEngine;
@@ -159,7 +159,7 @@
   $('controls').addEventListener('submit', event => { event.preventDefault(); load(); });
   $('asset').addEventListener('change', () => { controller?.abort(); controller = null; busy = false; $('load').disabled = false; snapshot = result = null; lastLoad = 0; selected = null; for (const id of ['spot', 'atr', 'trend', 'updated']) $(id).textContent = '--'; $('scalp').value = $('asset').value === 'BTC-USD' ? 200 : 10; $('major').value = $('asset').value === 'BTC-USD' ? 500 : 25; $('quality').textContent = 'No source snapshot.'; render(); load(); });
   for (const id of ['history', 'horizon', 'scalp', 'major']) $(id).addEventListener('change', () => { if (snapshot && id === 'history' && Number($('history').value) > (snapshot.now - snapshot.hourly[0].time) / (24 * HOUR)) { status('History expanded. Refresh levels to fetch the additional candles.'); return; } calculate(); });
-  $('chartWindow').addEventListener('change', () => { draw(); if (snapshot && Number($('chartWindow').value) > (snapshot.now - snapshot.hourly[0].time) / HOUR) status('Chart window exceeds loaded history. Refresh levels to fetch the additional candles.'); });
+  $('chartWindow').addEventListener('change', () => { draw(); if (snapshot && Number($('chartWindow').value) > (snapshot.now - snapshot.hourly[0].time) / HOUR) status('Chart Window exceeds loaded history. Refresh levels to fetch the additional candles.'); });
   for (const button of document.querySelectorAll('[data-source], [data-type]')) button.addEventListener('click', () => { const on = button.getAttribute('aria-pressed') !== 'true'; button.setAttribute('aria-pressed', String(on)); if (button.dataset.type) { if (on) visible.add(button.dataset.type); else visible.delete(button.dataset.type); render(); } else calculate(); });
   $('auto').addEventListener('change', () => status($('auto').checked ? 'Auto refresh enabled / every 5 minutes while this tab is visible.' : 'Auto refresh off.'));
   function autoRefresh() { if ($('auto').checked && !document.hidden && Date.now() - lastLoad >= REFRESH) load(); }
