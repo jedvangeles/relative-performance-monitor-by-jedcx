@@ -41,7 +41,7 @@ All ten main routes passed the browser interaction suite. Additional runs covere
 
 | Module | Browser actions and results |
 |---|---|
-| Relative Performance | Applied presets, loaded a five-symbol list, searched and sorted, switched languages, refreshed top 100 and scanned. One full run tracked 82, filtered 12 and skipped 5. Imported real ETH and SOL hourly moves against BTC. Checked local alert filtering, reasons, clear/reload, auto-refresh control and JSON/CSV downloads. |
+| BTC/Alts Performance | Applied presets, loaded a five-symbol list, searched and sorted, switched languages, refreshed top 100 and scanned. One full run tracked 82, filtered 12 and skipped 5. Imported real ETH and SOL hourly moves against BTC. Checked local alert filtering, reasons, clear/reload, auto-refresh control and JSON/CSV downloads. |
 | Exhaustion | Loaded individual BTC and the six-market view and checked the rendered charts. |
 | Liquidity | Switched to ETH, selected 2.5% depth, refreshed and checked ladder rows. |
 | Liquidation Exposure | A live scan discovered 210 wallets. It checked 34 candidates and retained 32 positions. |

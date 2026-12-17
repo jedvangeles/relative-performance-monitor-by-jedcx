@@ -10,7 +10,7 @@
 
 # Version 5.0 · 15 December 2026
 
-- Renamed the main title to Relative Performance Alert and changed the bot title and menu links to Beta Scalping Bot.
+- Renamed the main title to BTC vs. Alts Performance and changed the bot title and menu links to Beta Scalping Bot.
 - Placed the full byline and profile link below the title on every screen.
 - Fixed the base at BTC and the quote at USD. The scrolling Token Index now accepts only Saved CMC Top 100 or CoinGecko Top 100. Manual CSV analysis has a separate input.
 - Changed update, verification and last-close timestamps to Philippine Time (Asia/Manila). Market dates and event boundaries keep their original meaning.

@@ -1,4 +1,4 @@
-# Relative Performance Tool
+# BTC/Alts Performance Tool
 
 **Version 6.0** · by [jedcx](https://kasbu.bio/jedcx)
 
@@ -37,7 +37,7 @@ You can skip npm install. The app uses Node's built-in modules. You need interne
 
 ## Try a scan
 
-1. Open **Relative Performance**. The first scan starts on its own. Wait for the update time and token count.
+1. Open **BTC/Alts Performance**. The first scan starts on its own. Wait for the update time and token count.
 2. Open **Token Index**. Keep **Saved CMC Top 100** for the bundled list or choose **CoinGecko Top 100** for a fresh ranking. The list scrolls and is read-only. The base symbol stays at BTC and the quote asset stays at USD.
 3. Choose a preset or adjust the timeframe. Use the wide green **Refresh live data** button below the menu to run your settings again.
 4. Check how many tokens were tracked, filtered or skipped. Open an alert to see what changed. A token can beat BTC even if both fell, as long as it fell less.
@@ -51,7 +51,7 @@ The links below use the default local port. Start the server first.
 
 | Page | What you can do |
 | --- | --- |
-| [Relative Performance](http://127.0.0.1:3000/) | Compare two completed periods against BTC. Try Scalp, Intraday or Swing. Filter the results, check flips and export alerts. |
+| [BTC/Alts Performance](http://127.0.0.1:3000/) | Compare two completed periods against BTC. Try Scalp, Intraday or Swing. Filter the results, check flips and export alerts. |
 | [Exhaustion](http://127.0.0.1:3000/Exhaustion/) | Choose a pair or the six-market view. Check price, volume and exhaustion signals together. |
 | [Liquidity](http://127.0.0.1:3000/Liquidity/) | Adjust the depth range and look for large bids and asks. Refresh to see how the order book changed. |
 | [Liquidation Exposure](http://127.0.0.1:3000/LiquidationExposure/) | Check discovered Hyperliquid BTC positions of at least 30 BTC with liquidation prices within 10% of the mark. Read the coverage line to see how many wallets were checked. |
@@ -70,7 +70,7 @@ Choose **Classic dashboard** in the footer. Use **Open full dashboard** to come 
 
 | Page | What to check |
 | --- | --- |
-| [Relative Performance](http://127.0.0.1:3000/classic/) | Set the watchlist size for the BTC comparison. Sort the leaderboard and check rotation. |
+| [BTC/Alts Performance](http://127.0.0.1:3000/classic/) | Set the watchlist size for the BTC comparison. Sort the leaderboard and check rotation. |
 | [Exhaustion](http://127.0.0.1:3000/classic/Exhaustion/) | Compare the 48-hour price chart with exhaustion scores. |
 | [Liquidity](http://127.0.0.1:3000/classic/Liquidity/) | Check the spread, order book depth and largest price levels. |
 | [BTC & S&P Correlation](http://127.0.0.1:3000/classic/Correlation/) | Compare returns over matching market days and view rolling correlation. |
@@ -79,7 +79,7 @@ Choose **Classic dashboard** in the footer. Use **Open full dashboard** to come 
 
 ## CSV files
 
-**Relative Performance** — Choose **CSV snapshot** in Data source. Fill in the previous and current moves for BTC. Paste the header and your rows in the separate CSV snapshot box, then click **Analyze flips**. Here is a small example with made-up percentages.
+**BTC/Alts Performance** — Choose **CSV snapshot** in Data source. Fill in the previous and current moves for BTC. Paste the header and your rows in the separate CSV snapshot box, then click **Analyze flips**. Here is a small example with made-up percentages.
 
 ```csv
 symbol,previousTokenMovePct,currentTokenMovePct
@@ -128,13 +128,13 @@ To extend the BTC archive, close the app and back up the data folder first. Run 
 | 2.0 | Kept those six pages under Classic and added the ten-page dashboard. Added wallet checks, the bot screens, event studies, local price history, imports and provider fallbacks. |
 | 3.0 | Started scans when pages open. Moved refresh below the menu, put the logo after jedcx and cut the Token Index editor height from 308 to 154 px. |
 | 4.0 | Removed the refresh arrow, centered the remaining icon and text, added the Kasbu link and resized mobile titles. Added code notes, browser checks and separate localhost and GitHub packages. |
-| 5.0 | Renamed Relative Performance Alert and Beta Scalping Bot, put the byline below the title, fixed BTC/USD, limited the live Token Index to two lists and switched header timestamps to PHT. |
+| 5.0 | Renamed BTC vs. Alts Performance and Beta Scalping Bot, put the byline below the title, fixed BTC/USD, limited the live Token Index to two lists and switched header timestamps to PHT. |
 | 6.0 | Header times now follow each visitor’s browser time zone and show the UTC offset. |
 
 For the full list of changes, see [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits and license
 
-The [MIT license](LICENSE) covers the original work by jedcx. The main dashboard adapts parts of [Relative Performance Tool](https://relativeperformancetool.com/), credited to DisciplineIsBetter & Pheme. Third-party code, fonts, artwork and market data keep their own terms. See [NOTICE.md](NOTICE.md) before sharing a copy. Keep the repository private unless you have permission to redistribute the included material.
+The [MIT license](LICENSE) covers the original work by jedcx. The main dashboard adapts parts of [BTC/Alts Performance Tool](https://relativeperformancetool.com/), credited to DisciplineIsBetter & Pheme. Third-party code, fonts, artwork and market data keep their own terms. See [NOTICE.md](NOTICE.md) before sharing a copy. Keep the repository private unless you have permission to redistribute the included material.
 
 More on [kasbu.bio/jedcx](https://kasbu.bio/jedcx).

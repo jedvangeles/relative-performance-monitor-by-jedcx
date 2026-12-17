@@ -78,7 +78,7 @@
     en: {
       eyebrow: "Crypto exhaustion footprint monitor",
       title: "Exhaustion",
-      navRelative: "Relative Performance",
+      navRelative: "BTC/Alts Performance",
       navExhaustion: "Exhaustion",
       navLiquidity: "Liquidity",
       navBot1: "Beta Scalping Bot",
@@ -258,7 +258,7 @@
     de: {
       eyebrow: "Krypto-Erschopfungsmonitor",
       title: "Erschopfung",
-      navRelative: "Relative Performance",
+      navRelative: "BTC/Alts Performance",
       navExhaustion: "Erschopfung",
       navLiquidity: "Liquiditat",
       navBot1: "Beta Scalping Bot",

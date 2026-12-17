@@ -14,7 +14,7 @@
   }
 
   var es = {
-    "Language": "Idioma", "Relative Performance": "Rendimiento Relativo", "Exhaustion": "Agotamiento", "Liquidity": "Liquidez",
+    "Language": "Idioma", "BTC/Alts Performance": "Rendimiento Relativo", "Exhaustion": "Agotamiento", "Liquidity": "Liquidez",
     "BTC & S&P Correlation": "Correlación BTC y S&P", "Liquidation Exposure": "Exposición de Liquidaciones", "Premium Index": "Índice de Prima", "Beta Scalping Bot": "Bot Beta de Scalping",
     "Historical Event Table": "Tabla Histórica de Eventos", "Cross-market return monitor": "Monitor de rendimientos entre mercados",
     "Current read": "Lectura actual", "Waiting for data": "Esperando datos", "Loading paired sessions": "Cargando sesiones emparejadas",
@@ -29,7 +29,7 @@
     "Refresh seconds": "Segundos de actualización", "Auto refresh": "Actualización automática", "Fetch live": "Cargar en vivo", "Last updated --": "Última actualización --"
   };
   var de = {
-    "Language": "Sprache", "Relative Performance": "Relative Performance", "Exhaustion": "Erschöpfung", "Liquidity": "Liquidität",
+    "Language": "Sprache", "BTC/Alts Performance": "BTC/Alts Performance", "Exhaustion": "Erschöpfung", "Liquidity": "Liquidität",
     "BTC & S&P Correlation": "BTC- & S&P-Korrelation", "Liquidation Exposure": "Liquidationsrisiko", "Premium Index": "Premium-Index", "Beta Scalping Bot": "Beta-Scalping-Bot",
     "Historical Event Table": "Historische Ereignistabelle", "Cross-market return monitor": "Marktübergreifender Renditemonitor",
     "Current read": "Aktuelle Auswertung", "Waiting for data": "Warte auf Daten", "Loading paired sessions": "Gemeinsame Sitzungen werden geladen",

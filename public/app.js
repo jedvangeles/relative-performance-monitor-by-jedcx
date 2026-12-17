@@ -2536,7 +2536,7 @@
     setTelegramStatus("Sending test...");
     postTelegramMessage(
       settings,
-      "<b>Relative Performance Alert</b> test message | " + escapeHtml(formatUpdatedAt(new Date()))
+      "<b>BTC vs. Alts Performance</b> test message | " + escapeHtml(formatUpdatedAt(new Date()))
     )
       .then(function () {
         setTelegramStatus("Test sent");

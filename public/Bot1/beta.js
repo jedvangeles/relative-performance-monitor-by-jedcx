@@ -77,7 +77,13 @@
     return recent;
   }
 
+  function updatePerformanceTitle() {
+    const selected = $('days').selectedOptions[0];
+    $('performanceSummaryTitle').textContent = 'Performance summary (' + selected.textContent.trim() + ')';
+  }
+
   async function load() {
+    updatePerformanceTitle();
     if (busy) return;
     busy = true;
     $('fetchLiveButton').disabled = $('days').disabled = true;
@@ -143,7 +149,7 @@
               fmt(t.sl),
               t.result === 'eod' ? '—' : fmt(t.exit),
               t.result === 'eod' ? 'Open' : t.result.toUpperCase(),
-              fmt(t.returnPct) + '%',
+              (t.returnPct > 0 ? '+' : '') + fmt(t.returnPct) + '%',
               t.barsHeld,
             ]
               .map(
@@ -299,7 +305,9 @@
     if ($('autoRefresh').checked) timer = setInterval(load, 1000 * Number($('refreshSeconds').value));
   }
   $('fetchLiveButton').onclick = load;
+  $('days').onchange = load;
   $('side').onchange = table;
+  updatePerformanceTitle();
   for (const id of ['window', 'ema', 'marks']) $(id).onchange = draw;
   $('autoRefresh').onchange = $('refreshSeconds').onchange = refresh;
   document.addEventListener('DOMContentLoaded', load, { once: true });

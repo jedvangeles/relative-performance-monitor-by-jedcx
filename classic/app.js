@@ -1,6 +1,6 @@
 'use strict';
 const pages = [
-  ['/', 'Relative Performance'],
+  ['/', 'BTC/Alts Performance'],
   ['/Exhaustion/', 'Exhaustion'],
   ['/Liquidity/', 'Liquidity'],
   ['/Correlation/', 'BTC & S&P Correlation'],

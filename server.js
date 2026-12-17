@@ -158,7 +158,7 @@ server.on('error', e => {
 server.listen(port, hosted ? '0.0.0.0' : '127.0.0.1', () => {
   const url = hosted ? (domains.length ? 'https://' + domains[0] : 'Waiting for a public domain') :
     'http://127.0.0.1:' + port + '/';
-  console.log('Relative Performance Tool ' + version + '  |  ' + url + '  |  Ctrl+C to stop');
+  console.log('BTC/Alts Performance Tool ' + version + '  |  ' + url + '  |  Ctrl+C to stop');
   if (!hosted && process.platform === 'win32' && process.argv.includes('--open'))
     require('node:child_process')
       .spawn('explorer.exe', [url], { detached: true, stdio: 'ignore' })

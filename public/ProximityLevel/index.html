@@ -4,7 +4,7 @@
     <script src="/assets/local-time.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Proximity Level</title>
+    <title>Proximity Levels</title>
     <meta name="description" content="Proximity Level · Local market research by jedcx" />
     <link rel="icon" href="/assets/jedcx-logo.png" type="image/png" />
     <link rel="stylesheet" href="../styles.css" />
@@ -25,7 +25,7 @@
           <p class="eyebrow">Coinbase spot / BTC &amp; ETH</p>
 
           <div class="jx-title">
-            <h1>Proximity Level</h1>
+            <h1>Proximity Levels</h1>
             <div class="creator-signature">
               <span>
                 by
@@ -52,8 +52,8 @@
 
         <h2 class="jx-nav-label" id="jx-page-selection">Navigation Page Selection</h2>
         <nav class="site-nav" aria-labelledby="jx-page-selection">
-          <a href="../" title="Relative Performance">Relative Performance</a>
-          <a href="./" class="active" aria-current="page" title="Proximity Level">Proximity Level</a>
+          <a href="../" title="BTC/Alts Performance">BTC/Alts Performance</a>
+          <a href="./" class="active" aria-current="page" title="Proximity Level">Proximity Levels</a>
           <a href="../Liquidity/" title="Liquidity">Liquidity</a>
           <a href="../LiquidationExposure/" title="Liquidation Exposure">Liquidation Exposure</a>
           <a href="../Exhaustion/" title="Exhaustion">Exhaustion</a>
@@ -82,7 +82,7 @@
   <p id="status" class="status" role="status">Loading levels…</p>
   <section class="metrics" aria-label="Market snapshot"><div><span>Coinbase spot</span><strong id="spot">--</strong></div><div><span>Hourly ATR / 24 bars</span><strong id="atr">--</strong></div><div><span>24h closed-price change</span><strong id="trend">--</strong></div><div><span>Last successful load</span><strong id="updated">--</strong></div></section>
   <section class="workspace" aria-label="Reaction zones">
-    <div class="section-head"><h2>Level map</h2><label class="inline-label">Chart window<select id="chartWindow"><option value="24">24h</option><option value="48" selected>48h</option><option value="168">1 week</option><option value="672">4 weeks</option><option value="2160">3 months</option></select></label></div>
+    <div class="section-head"><h2>Level Map</h2><label class="inline-label">Chart window<select id="chartWindow"><option value="24">24h</option><option value="48" selected>48h</option><option value="168">1 week</option><option value="672">4 weeks</option><option value="2160">3 months</option></select></label></div>
     <div class="legend" id="types" aria-label="Zone visibility"><button type="button" data-type="scalp" aria-pressed="true"><span class="swatch scalp"></span>Scalp zones</button><button type="button" data-type="major" aria-pressed="true"><span class="swatch major"></span>Major bounce areas</button></div>
     <div class="legend sources" id="sources" aria-label="Level sources">
       <button type="button" data-source="swing" aria-pressed="true">Confirmed swings</button><button type="button" data-source="period" aria-pressed="true">Daily / weekly extremes</button><button type="button" data-source="vwap" aria-pressed="true">Anchored VWAP</button><button type="button" data-source="profile" aria-pressed="true">Volume profile proxy</button><button type="button" data-source="ma" aria-pressed="true">15m moving averages</button><button type="button" data-source="fib" aria-pressed="true">Fibonacci</button><button type="button" data-source="book" aria-pressed="true">Order book</button><button type="button" data-source="round" aria-pressed="true">Round levels</button><span class="unavailable" title="Coinbase spot data does not expose liquidation prices or hidden stop orders.">Liquidations / hidden stops: unavailable</span>
