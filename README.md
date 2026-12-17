@@ -1,4 +1,4 @@
-# Live Cryptocurrency Performance Dashboard
+# Live BTC/Alts/S&P Performance Dashboard
 
 **Version 6.0** · by [jedcx](https://kasbu.bio/jedcx)
 
