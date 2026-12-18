@@ -79,7 +79,7 @@
 
   function updatePerformanceTitle() {
     const selected = $('days').selectedOptions[0];
-    $('performanceSummaryTitle').textContent = 'Performance summary (' + selected.textContent.trim() + ')';
+    $('performanceSummaryTitle').textContent = 'Performance Summary (' + selected.textContent.trim() + ')';
   }
 
   async function load() {
@@ -112,9 +112,9 @@
       $('stats').innerHTML = [
         ['Closed Trades', t.length],
         ['Net Wins', wins],
-        ['Targets', t.filter(x => x.result === 'tp').length],
-        ['Stops', t.filter(x => x.result === 'sl').length],
-        ['Break-even Exits', t.filter(x => x.result === 'be').length],
+        ['Take-Profit (TP)', t.filter(x => x.result === 'tp').length],
+        ['Stop-Loss / Exit (SL)', t.filter(x => x.result === 'sl').length],
+        ['Break-Even (BE)', t.filter(x => x.result === 'be').length],
       ]
         .map(([k, v]) => '<p>' + k + '<b>' + v + '</b></p>')
         .join('');

@@ -997,12 +997,18 @@ body.classic header #nav { margin-top: 0; }
 }
 
 
-/* Bot navigation links use a fixed orange outline, independent of bot setup/status. */
+/* Keep both bot navigation links consistently outlined on every page. */
 body .jx-header .site-nav a.nav-trading-bot,
 body .jx-header .site-nav a.nav-advanced-bot,
+body .jx-header .site-nav a[href*="Bot1/"],
+body .jx-header .site-nav a[href*="MasterizingBot/"],
 body .jx-header .site-nav a.nav-trading-bot:hover,
 body .jx-header .site-nav a.nav-advanced-bot:hover,
+body .jx-header .site-nav a[href*="Bot1/"]:hover,
+body .jx-header .site-nav a[href*="MasterizingBot/"]:hover,
 body .jx-header .site-nav a.nav-trading-bot.active,
-body .jx-header .site-nav a.nav-advanced-bot.active {
+body .jx-header .site-nav a.nav-advanced-bot.active,
+body .jx-header .site-nav a[href*="Bot1/"].active,
+body .jx-header .site-nav a[href*="MasterizingBot/"].active {
   border: 2px solid #f59e0b !important;
 }

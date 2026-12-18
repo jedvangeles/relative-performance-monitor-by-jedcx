@@ -967,3 +967,125 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* Mobile layout guard: keep exhaustion modules in a single, non-overlapping column. */
+@media (max-width: 850px) {
+  .exhaustion-shell,
+  .exhaustion-shell > *,
+  .exhaustion-shell .panel,
+  .exhaustion-shell .panel-heading,
+  .exhaustion-shell .table-wrap,
+  .exhaustion-shell .component-list,
+  .exhaustion-shell .last-signal-list {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .exhaustion-shell .exhaustion-control-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .exhaustion-shell .exhaustion-metrics,
+  .exhaustion-shell .exhaustion-visual-grid,
+  .exhaustion-shell .exhaustion-workspace,
+  .exhaustion-shell .multi-chart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .exhaustion-shell .exhaustion-metrics > *,
+  .exhaustion-shell .exhaustion-visual-grid > *,
+  .exhaustion-shell .exhaustion-workspace > *,
+  .exhaustion-shell .multi-chart-grid > *,
+  .exhaustion-shell .exhaustion-sidebar > * {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .exhaustion-shell .exhaustion-sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    width: 100%;
+  }
+
+  .exhaustion-shell .exhaustion-chart,
+  .exhaustion-shell .multi-chart-canvas,
+  .exhaustion-shell .table-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .exhaustion-shell .table-wrap {
+    overflow-x: auto;
+  }
+
+  .exhaustion-shell .exhaustion-chart svg,
+  .exhaustion-shell .multi-chart-canvas svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+
+/* Strong mobile stacking override for all Exhaustion modules. */
+@media (max-width: 850px) {
+  #exhaustionApp {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #exhaustionApp .exhaustion-control-grid,
+  #exhaustionApp .exhaustion-metrics,
+  #exhaustionApp .exhaustion-visual-grid,
+  #exhaustionApp .exhaustion-workspace,
+  #exhaustionApp .multi-chart-grid,
+  #exhaustionApp .exhaustion-sidebar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    grid-auto-rows: auto !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #exhaustionApp .exhaustion-control-grid > *,
+  #exhaustionApp .exhaustion-metrics > *,
+  #exhaustionApp .exhaustion-visual-grid > *,
+  #exhaustionApp .exhaustion-workspace > *,
+  #exhaustionApp .multi-chart-grid > *,
+  #exhaustionApp .exhaustion-sidebar > *,
+  #exhaustionApp .panel {
+    position: relative !important;
+    inset: auto !important;
+    float: none !important;
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #exhaustionApp .table-wrap {
+    display: block !important;
+    overflow-x: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
