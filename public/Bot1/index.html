@@ -89,7 +89,16 @@
 <div class="layout"><section class="panel bot-chart-panel"><div class="panel-heading"><h2>BTC-USD Coinbase</h2><div class="chart-badges"><span class="count-badge">1m</span><label class="check"><input type="checkbox" id="ema" checked>EMA 55 / 200</label><label class="check"><input type="checkbox" id="marks" checked>Signals</label></div></div>
 <div id="betaChart" class="bot-chart"><div class="empty-state">Loading price, volume and RSI…</div></div><p id="readout" class="tool-description">Hover over the chart to inspect a candle.</p></section>
 <aside><section class="panel"><p class="eyebrow">CURRENT SETUP</p><h2 id="position">Waiting</h2><p id="levels"></p></section><section class="panel"><h2 id="performanceSummaryTitle">Performance Summary (30 days)</h2><div id="stats" class="tool-description">No candles loaded.</div></section>
-<section class="panel"><h2>Trade Strategy</h2><p class="tool-description">Trend identifier: EMA 55 / 200. RSI extreme recovery & ADX ≥ 25. ATR TP ≥ +1.2% and SL cap -3%. SL to BE when Last Price ≥ +1%. Exit when RSI shifts & ADX < 25. Strategy cooldown: 20-bars (20 minutes).</p></section></aside></div>
+<section class="panel"><h2>Trade Strategy</h2><div class="tool-description">
+<p><strong>LONG signals:</strong> EMA 55 above EMA 200; prev. RSI &lt; 30; current RSI ≥ 35; ADX ≥ 26; ADX ~rising.</p>
+<p><strong>SHORT signals:</strong> EMA 55 below EMA 200; prev. RSI &gt; 70; current RSI ≤ 65; ADX ≥ 26; ADX ~rising.</p>
+<p>ATR <strong>SL</strong> cap -3% &amp; <strong>TP</strong> ≥ +1.2%. SL to <strong>BE</strong> when Last Price ≥ +0.8%. <strong>Exit</strong> when RSI shifts &amp; ADX &lt; 25.</p>
+<p><strong>Trade Execution Conditions:</strong></p>
+<ol>
+<li>No existing open trade / ignore signals if there's an existing trade.</li>
+<li>20-candles (20-minutes) cooldown / ignore signals during cooldowns.</li>
+</ol>
+</div></section></aside></div>
 <section class="panel"><div class="panel-heading"><h2>Trade History</h2><select id="side" aria-label="Filter side"><option value="">All sides</option><option value="long">Long</option><option value="short">Short</option></select></div>
 <div class="table-wrap"><table><thead><tr><th>Time</th><th>Side</th><th>Entry</th><th>TP</th><th>SL</th><th>Exit</th><th>Result</th><th>Price return</th><th>Bars</th></tr></thead><tbody id="trades"></tbody></table></div>
 <p class="tool-description">Experimental browser using real-time public Coinbase candles. Trading Bot executions are simulated opt-ins only, for research & testing. Not financial advice.</p></section>
