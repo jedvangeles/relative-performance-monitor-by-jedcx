@@ -35,13 +35,15 @@
       if (c.openTime >= start && c.openTime < end) rows.set(c.openTime, c);
     }
     for (const c of recent) add(c);
-    if (!rows.has(start)) {
-      const manifest = await get(dir + 'manifest.json');
-      for (const m of manifest.months.filter(x => x.lastOpenTime >= start && x.firstOpenTime < end)) {
-        const archive = await get(dir + 'months/' + m.month + '.json');
-        for (const [openTime, open, high, low, close, volume] of archive)
-          add({ openTime, open, high, low, close, volume, closeTime: openTime + 59000 });
-      }
+    // Always merge saved monthly archives. The in-memory cache may contain only
+    // a partial window and must never prevent older saved candles from loading.
+    const manifest = await get(dir + 'manifest.json');
+    const months = Array.isArray(manifest.months) ? manifest.months : [];
+    for (const m of months.filter(x => Number(x.lastOpenTime) >= start && Number(x.firstOpenTime) < end)) {
+      const archive = await get(dir + 'months/' + m.month + '.json');
+      if (!Array.isArray(archive)) throw Error('Invalid monthly candle archive: ' + m.month);
+      for (const [openTime, open, high, low, close, volume] of archive)
+        add({ openTime: Number(openTime), open, high, low, close, volume, closeTime: Number(openTime) + 59000 });
     }
     const chunks = [];
     for (let t = start; t < end; ) {
@@ -68,12 +70,13 @@
     }
     await Promise.all([work(), work(), work()]);
     recent = [...rows.values()].sort((a, b) => a.openTime - b.openTime);
-    if (!recent.length || recent.at(-1).openTime !== end - 60000)
-      throw Error('No current closed minute available. Retry shortly.');
-    if (recent.length < (end - start) / 60000)
-      throw Error(
-        'Missing ' + ((end - start) / 60000 - recent.length) + ' candle(s). Try a shorter period.'
-      );
+    // Coinbase emits candles only for minutes with trades. Sparse minutes are
+    // normal, so requiring one candle for every minute incorrectly blanks the
+    // chart. Accept a recent last trade candle and let the engine use real bars.
+    if (!recent.length || end - recent.at(-1).openTime > 15 * 60000)
+      throw Error('No recent closed Coinbase candle available. Retry shortly.');
+    if (recent.length < 100)
+      throw Error('Not enough BTC-USD candle history was returned. Try a shorter period.');
     return recent;
   }
 
